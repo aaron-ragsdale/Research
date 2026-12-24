@@ -1,0 +1,155 @@
+{
+  "filename": "refinement-rapid-comparison-2026-12-24T22-33-48.793Z.csv",
+  "sha256": "abefe6f4467669b4419f5d4356e0b5be45b3892bb700bdfd4c79c8e543351ff4",
+  "source_size": [
+    1280,
+    720
+  ],
+  "policies": {
+    "poseOnly": {
+      "frames": 150,
+      "sample_interval_median_ms": 66.6339999999982,
+      "span_ms": 9962.932999999995,
+      "possible": 300,
+      "valid": 300,
+      "calls": 0,
+      "hand_used": 0,
+      "call_reasons": {},
+      "hand_used_by_side": {},
+      "roi_total_ms": 1.099999994039535,
+      "timing_p50": {
+        "pose_ms": 16.700000002980232,
+        "roi_ms": 0,
+        "total_ms": 16.799999997019768
+      },
+      "timing_p95": {
+        "pose_ms": 19.65499999821186,
+        "roi_ms": 0.0999999940395355,
+        "total_ms": 19.700000002980232
+      },
+      "labels": 0
+    },
+    "continuous": {
+      "frames": 150,
+      "sample_interval_median_ms": 66.6339999999982,
+      "span_ms": 9962.932999999995,
+      "possible": 300,
+      "valid": 300,
+      "calls": 300,
+      "hand_used": 136,
+      "call_reasons": {
+        "every available frame": 300
+      },
+      "hand_used_by_side": {
+        "right": 75,
+        "left": 61
+      },
+      "roi_total_ms": 6565.4000000059605,
+      "timing_p50": {
+        "pose_ms": 22.149999998509884,
+        "roi_ms": 37.44999999925494,
+        "total_ms": 58.349999997764826
+      },
+      "timing_p95": {
+        "pose_ms": 41.160000001639105,
+        "roi_ms": 81.31499999798818,
+        "total_ms": 120.69000000245843
+      },
+      "labels": 0
+    },
+    "fixed5": {
+      "frames": 150,
+      "sample_interval_median_ms": 66.6339999999982,
+      "span_ms": 9962.932999999995,
+      "possible": 300,
+      "valid": 300,
+      "calls": 100,
+      "hand_used": 44,
+      "call_reasons": {
+        "fixed deadline": 100
+      },
+      "hand_used_by_side": {
+        "right": 23,
+        "left": 21
+      },
+      "roi_total_ms": 2753,
+      "timing_p50": {
+        "pose_ms": 27.10000000149012,
+        "roi_ms": 0,
+        "total_ms": 28.650000002235174
+      },
+      "timing_p95": {
+        "pose_ms": 55.470000002160646,
+        "roi_ms": 74.27499999999999,
+        "total_ms": 124.49500000029776
+      },
+      "labels": 0
+    },
+    "fixed10": {
+      "frames": 150,
+      "sample_interval_median_ms": 66.6339999999982,
+      "span_ms": 9962.932999999995,
+      "possible": 300,
+      "valid": 300,
+      "calls": 200,
+      "hand_used": 92,
+      "call_reasons": {
+        "fixed deadline": 200
+      },
+      "hand_used_by_side": {
+        "right": 50,
+        "left": 42
+      },
+      "roi_total_ms": 5225.399999976158,
+      "timing_p50": {
+        "pose_ms": 24.550000000745058,
+        "roi_ms": 33.600000005215406,
+        "total_ms": 59.24999999627471
+      },
+      "timing_p95": {
+        "pose_ms": 45.6599999994039,
+        "roi_ms": 99.2299999997019,
+        "total_ms": 135.20500000081935
+      },
+      "labels": 0
+    },
+    "adaptive": {
+      "frames": 150,
+      "sample_interval_median_ms": 66.6339999999982,
+      "span_ms": 9962.932999999995,
+      "possible": 300,
+      "valid": 300,
+      "calls": 53,
+      "hand_used": 20,
+      "call_reasons": {
+        "rapid movement": 27,
+        "periodic refresh": 24,
+        "acquisition/reentry": 2
+      },
+      "hand_used_by_side": {
+        "left": 10,
+        "right": 10
+      },
+      "roi_total_ms": 1429.299999974668,
+      "timing_p50": {
+        "pose_ms": 26.300000000745058,
+        "roi_ms": 0,
+        "total_ms": 27.300000000745058
+      },
+      "timing_p95": {
+        "pose_ms": 41.75499999970197,
+        "roi_ms": 39.71999999918043,
+        "total_ms": 73.06999999918031
+      },
+      "labels": 0
+    }
+  },
+  "common_step_pairs": 298,
+  "common_step_p95_px": {
+    "adaptive": 117.34671355724235,
+    "continuous": 117.34671355724235,
+    "fixed10": 117.34671355724235,
+    "fixed5": 117.00907298112189,
+    "poseOnly": 117.00907298112189
+  }
+}

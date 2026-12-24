@@ -147,3 +147,7 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### Face/out-of-frame spatial observation (2026-12-24)
 
 [Results](experiments/2026-12-24-spatial-face.md): user reported hands left frame at times; body wrist 150/200, full hand 33/200, ROI 29/200. In 21 frames with neither pose wrist, direct hand detector returned zero candidates. Do not conflate true absent/occluded hands with error; association depends on pose wrist. Test F remains separate, prioritize independent visible/occluded/out-of-frame labels and accurate reentry assessment; no SDK changes.
+
+### First actual adaptive schedule result (2026-12-24)
+
+[Rapid baseline](experiments/2026-12-24-refinement-rapid.md): adaptive 53 calls vs continuous 300 (82.3% reduction); 20 vs 136 accepted hand refinements; ROI summed processing 1429.3 vs 6565.4 ms (78.2% reduction), all fused outputs available due pose fallback. No wrist reference labels, no accuracy equivalence claim. Adaptive p95 total 73.07 ms, offline; no claim live 30 FPS. User reports prior webcam baseline, model not exported. Compare external webcam at matched resolution and label visible wrists. No SDK changes.

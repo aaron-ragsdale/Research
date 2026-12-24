@@ -37,6 +37,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-L2 | 2026-12-24 | [Adaptive gamma trial](../protocols/spatial-estimation.md) | Conditional low-light enhancement and throughput/coverage guard | Implemented; live measurement pending |
 | NEXT-03-S2 | 2026-12-24 | [Adaptive hand refinement](../protocols/adaptive-refinement.md) | Pose-only, continuous, fixed 5/10 Hz, causal adaptive schedule | Implemented; live capture pending |
 | NEXT-03-S1-B | 2026-12-24 | [Face/out-of-frame spatial pilot](2026-12-24-spatial-face.md) | 100 source frames, body and hand measurements, no visibility labels | Exploratory measured |
+| NEXT-03-S2-A | 2026-12-24 | [Rapid adaptive refinement baseline](2026-12-24-refinement-rapid.md) | 150 source frames; 53 vs 300 calls; no reference labels | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
