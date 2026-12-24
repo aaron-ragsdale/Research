@@ -83,3 +83,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Hands crossing face (2026-12-24)
 
 [Face-crossing pilot](experiments/2026-12-24-temporal-face.md): 595/600 valid observations across all methods, only initial right acquisition missing; all filters reduced >60 px steps from 3 to zero. One extreme-innovation rejection and predicted replacement was 95.87 px from raw; no ground truth to determine cause. Does not reproduce large live-game disruption; compare matched pose/anchor/game outputs and annotate occlusion before attribution. Keep parameters frozen. No SDK changes.
+
+### Arms crossing and longer missing-landmark intervals (2026-12-24)
+
+[Arms-crossing pilot](experiments/2026-12-24-temporal-cross.md): raw left valid 216/300 vs right 297/300; longest left gap 34 frames (~1.13 s). Hybrid increased total valid outputs from 513/600 to 538/600 via 26 missing-measurement predictions, three innovation replacements, and one additional out-of-bounds invalid. Long gap remained. No independent reference; occluded predictions may be inaccurate. Revisit using full joint/visibility traces, anatomical virtual anchors and conservative recovery; preserve scoring safeguards. Complete current tests unchanged.
