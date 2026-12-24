@@ -159,3 +159,7 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### Hardware-aware reference and recovery design (2026-12-24)
 
 [Proposed protocol](protocols/hardware-aware-evaluation.md): favorable raw reference (external webcam, good lighting, GPU worker, full-rate pose and no optional enhancement/filters), isolated constraints, paired raw/fixed/adaptive comparisons under each constraint, then preplanned factor combinations and cross-device testing. Use ground-truth and task metrics separately from favorable reference, log actual capture and execution settings, freeze acceptance margins on development data, and include adaptation overhead. No new measurements, causal claims or SDK changes.
+
+### Live capture resolution pilot (2026-12-24)
+
+[Results](experiments/2026-12-24-camera-resolution-game.md): 640×360 vs 1920×1080; 30 active windows each, assumed same external camera (latest identity unconfirmed). Median inference 21.475→28.55 ms; pose 29→27.25 FPS; frame-age p95 window median 29→38.35 ms; skipped/observed 17/895→68/889; two-hand eligibility 100% and render 60 both. Different live sessions and luma 107→100, no ground-truth labels. Provisional 360p candidate for ReactionTimeCV on tested device; repeat and include 720p and task accuracy, record actual camera label. No causal resolution claim or SDK change.

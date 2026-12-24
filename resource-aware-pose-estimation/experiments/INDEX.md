@@ -39,6 +39,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-S1-B | 2026-12-24 | [Face/out-of-frame spatial pilot](2026-12-24-spatial-face.md) | 100 source frames, body and hand measurements, no visibility labels | Exploratory measured |
 | NEXT-03-S2-A | 2026-12-24 | [Rapid adaptive refinement baseline](2026-12-24-refinement-rapid.md) | 150 source frames; 53 vs 300 calls; no reference labels | Exploratory measured |
 | NEXT-03-CAM1 | 2026-12-24 | [External webcam gameplay observation](2026-12-24-camera-game.md) | Two 30-window runs, 640×360; self-reported camera identity; no reference labels | Exploratory measured |
+| NEXT-03-CAM2 | 2026-12-24 | [Live 360p/1080p resolution pilot](2026-12-24-camera-resolution-game.md) | Two 30-window sessions; resolution verified, same-camera assumption unconfirmed | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | [Hardware-aware reference, constraint and recovery](../protocols/hardware-aware-evaluation.md) | Favorable raw reference, isolated constraints, fixed and adaptive recovery, then combined and cross-device tests | Proposed |
 
@@ -70,6 +71,8 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-02-J2 | reach-performance-2026-12-24T21-19-25-008Z.csv; reach-performance-2026-12-24T21-20-37-678Z.csv; reach-performance-2026-12-24T21-21-52-346Z.csv | ReactionTimeCV e2df854 associated; exact loaded commit not in export |
 
 | NEXT-03-CAM1 | reach-performance-2026-12-24T22-41-42-429Z.csv; comparison PILOT-05A | ReactionTimeCV 65d96f7 associated; camera identity user-reported, served revision not exported |
+
+| NEXT-03-CAM2 | reach-performance-2026-12-24T22-55-15-361Z.csv; comparison NEXT-03-CAM1 | ReactionTimeCV 65d96f7 associated; latest camera identity not independently confirmed |
 
 Other implemented tools without validated pilot data: CVModelLab LiteRT runtime benchmark (4d81c8e); CVTrainingStudio export workflow (09f9ffc); CVModelLab hardware profile and sustained replay (e9e4d79). These remain pending experiments, not reported performance claims.
 
