@@ -32,6 +32,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-S1 | 2026-12-24 | [Matched spatial estimation](../protocols/spatial-estimation.md) | Pose wrist controls, full-frame and cropped hand model, annotations | Implemented; live data pending |
 | NEXT-03-S1-A | 2026-12-24 | [Stationary spatial pilot](2026-12-24-spatial-stationary.md) | 100 matched source frames; hand association and ROI tradeoffs | Exploratory measured |
 | NEXT-03-S1-L | 2026-12-24 | [Matched preprocessing ablation](../protocols/spatial-estimation.md) | Raw, gamma, contrast, combined; same capture/labels | Implemented; live data pending |
+| NEXT-03-L1 | 2026-12-24 | [Live gamma gameplay pilot](2026-12-24-gamma-game.md) | 60 active gamma windows; user perceived improvement, lower reported availability/throughput | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 

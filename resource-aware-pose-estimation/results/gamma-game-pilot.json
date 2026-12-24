@@ -1,0 +1,88 @@
+[
+  {
+    "filename": "reach-performance-2026-12-24T21-21-52-346Z.csv",
+    "sha256": "398a117008902a86c23ac83763730c0eced5d8cde094246b61528a652b00561e",
+    "windows": 55,
+    "active_windows": 29,
+    "active_elapsed_ms": [
+      21202,
+      49434
+    ],
+    "configuration": [
+      {
+        "hand_anchor": "projectedEuro",
+        "model": "smooth",
+        "engine": "worker",
+        "delegate": "GPU",
+        "camera_width": 640,
+        "camera_height": 360,
+        "game_mode": "classic",
+        "light_mode": "off",
+        "enhancement": false
+      }
+    ],
+    "median_window_metrics": {
+      "luma": 111,
+      "camera_fps": 30,
+      "render_fps": 60,
+      "pose_fps": 29,
+      "inference_median_ms": 27.399999998509884,
+      "inference_p95_ms": 29.299999997019768,
+      "preprocess_p95_ms": 0,
+      "frame_age_p95_ms": 31.300000003073364,
+      "both_hands_fraction": 1,
+      "round_trip_p95_ms": 29.69999999552965
+    },
+    "mean_window_two_hands_fraction": 0.9650517542754128,
+    "window_counts": {
+      "observed_frames": 878,
+      "submitted_frames": 839,
+      "accepted_frames": 839,
+      "skipped_frames": 39,
+      "stale_results": 0
+    }
+  },
+  {
+    "filename": "reach-performance-2026-12-24T22-08-55-455Z.csv",
+    "sha256": "87b844985781ce0bb839a92549ca436b12510e69f23beec177d2ecdfcbca76cc",
+    "windows": 118,
+    "active_windows": 60,
+    "active_elapsed_ms": [
+      39704,
+      110103
+    ],
+    "configuration": [
+      {
+        "hand_anchor": "projectedEuro",
+        "model": "smooth",
+        "engine": "worker",
+        "delegate": "GPU",
+        "camera_width": 640,
+        "camera_height": 360,
+        "game_mode": "classic",
+        "light_mode": "on",
+        "enhancement": true
+      }
+    ],
+    "median_window_metrics": {
+      "luma": 114,
+      "camera_fps": 30,
+      "render_fps": 30,
+      "pose_fps": 17.4,
+      "inference_median_ms": 12.77500000409782,
+      "inference_p95_ms": 16.650000002235174,
+      "preprocess_p95_ms": 21.60000000149012,
+      "frame_age_p95_ms": 39.40000000502914,
+      "both_hands_fraction": 0.11513157894736839,
+      "round_trip_p95_ms": 38.29999999701977
+    },
+    "mean_window_two_hands_fraction": 0.3244606056651139,
+    "window_counts": {
+      "observed_frames": 1830,
+      "submitted_frames": 1132,
+      "accepted_frames": 1132,
+      "skipped_frames": 698,
+      "stale_results": 0
+    }
+  }
+]
