@@ -36,3 +36,7 @@ Separate per-frame repeated measures from independent recordings/devices/partici
 ## Success criteria
 
 Predefine acceptable tracking lag, accuracy, coverage, and compute budgets after collecting reference measurements, before confirmatory evaluation. Preserve low-latency interaction during fast movement; do not claim accuracy or energy savings from smoothness or fewer inference calls alone. Integrate into ReactionTimeCV first; only promote to OpenSportSense SDK after sustained gameplay tests and cross-device checks.
+
+## Prototype availability (2026-12-24)
+
+The [CVModelLab Temporal Tracking module](https://aaron-ragsdale.github.io/CVModelLab/temporal.html) implements the four causal estimators and guided task selector ([code commit](https://github.com/aaron-ragsdale/CVModelLab/commit/0c50e8cea026a54c665a0b3f8a520a1cfe83d70b)). Each task is captured separately (10 s default). The worker runs pose inference once per submitted frame; no automatic fallback. JSON contains the complete retained landmark stream (including missing observations), settings, outputs, and labels; CSV contains per-policy wrist outputs. Snapshot images are sampled and kept only in RAM for optional sparse reference labeling, not exported. Labeling is not a substitute for dense synchronized reference video; lag measurements and replayable images remain future work. Export JSON before replacing a capture; retain it privately. Synthetic tests passed; user-side camera execution and data collection are pending.

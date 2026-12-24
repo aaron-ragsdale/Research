@@ -16,7 +16,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | PILOT-05C | 2026-12-24 | Live gameplay, wrist repeat | 30-second round | Measured |
 | PILOT-06 | 2026-12-24 | Paired hand-anchor trace | 2,910 hand observations; 1,749 paired gameplay steps | Measured |
 | NEXT-01 | TBD | Device profiling and sustained execution | Hardware profile, model/backend repeats with reversed/randomized order | Planned |
-| NEXT-02 | TBD | Temporal tracking ablation | Raw/wrist, One Euro, Kalman and anatomically gated Kalman | Planned |
+| NEXT-02 | TBD | Temporal tracking ablation | Raw/wrist, One Euro, Kalman and anatomically gated Kalman | Prototype implemented; measurements pending |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
@@ -46,3 +46,5 @@ Other implemented tools without validated pilot data: CVModelLab LiteRT runtime 
 4. Record decisions and what will falsify or revisit them in [decision log](../DECISIONS.md).
 5. Update the manuscript outline only when findings justify it; do not retroactively characterize exploratory tuning as confirmatory.
 6. Release only appropriate aggregate data and approved artifacts publicly.
+
+2026-12-24: [Temporal tracking prototype](https://github.com/aaron-ragsdale/CVModelLab/commit/0c50e8cea026a54c665a0b3f8a520a1cfe83d70b) implemented. Five synthetic algorithm tests and JavaScript syntax checks passed. No live webcam or held-out results have been collected yet. LiteRT runtime experiments remain a separate planned comparison; no measured model-conversion/runtime results added.

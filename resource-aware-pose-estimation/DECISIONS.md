@@ -45,3 +45,9 @@ Living log of technical decisions, evidence, limitations and criteria for revisi
 - What uncertainty and recovery behavior prevent spurious interaction events at high speed?
 - How does device-dependent resource use and sustained latency change with model, execution backend, camera size and concurrent game work?
 - What is the impact of local, accessible motion interaction on learning and formative assessment? This needs an independent learning-sciences study, not inference from system metrics.
+
+## 2026-12-24 | Implement matched-stream causal tracking comparisons
+
+- **Decision:** [Temporal tracking lab prototype](https://github.com/aaron-ragsdale/CVModelLab/commit/0c50e8cea026a54c665a0b3f8a520a1cfe83d70b) captures one guided task through the pinned Pose Lite/Full/Heavy worker, retains all 33 raw landmarks and timestamps, and evaluates four policies offline against the same observations. Snapshots sampled approximately every 0.5 s allow sparse manual wrist labels. No original video is preserved in exports.
+- **Initial parameters:** One Euro min cutoff 1.5 Hz, beta 0.015 (pixel units), derivative cutoff 1 Hz; Kalman measurement noise 6 px, acceleration noise 1200 px/s². Hybrid innovation and coarse image-space anatomical gates, prediction horizon 100 ms, gap 150 ms, reset after 3 successive rejects. These values are hypotheses, not validated thresholds. Kalman control does not emit predictions on missing samples.
+- **Validation:** five synthetic method/coverage/causality/recovery tests passed; live browser and independent annotation validation pending. No new empirical performance results or SDK changes. Collect task-specific recordings and freeze parameters before held-out evaluation. Keep LiteRT artifact/runtime comparisons separate from landmark filter comparisons.
