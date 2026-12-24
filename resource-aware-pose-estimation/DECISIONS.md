@@ -87,3 +87,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Arms crossing and longer missing-landmark intervals (2026-12-24)
 
 [Arms-crossing pilot](experiments/2026-12-24-temporal-cross.md): raw left valid 216/300 vs right 297/300; longest left gap 34 frames (~1.13 s). Hybrid increased total valid outputs from 513/600 to 538/600 via 26 missing-measurement predictions, three innovation replacements, and one additional out-of-bounds invalid. Long gap remained. No independent reference; occluded predictions may be inaccurate. Revisit using full joint/visibility traces, anatomical virtual anchors and conservative recovery; preserve scoring safeguards. Complete current tests unchanged.
+
+### Completed nine-task temporal pilot (2026-12-24)
+
+[Reentry](experiments/2026-12-24-temporal-reentry.md) and [aggregate synthesis](experiments/2026-12-24-temporal-summary.md): 2,691 frames and 5,382 potential observations per policy. On 5,064 common consecutive valid steps, >60 px counts 121 raw, 50 Euro, 27 Kalman, 14 hybrid. Hybrid 5,213/5,382 valid vs raw 5,192/5,382, 158 predicted outputs and 132 gated measurements. These counts show suppression, not correctness. Freeze the exploratory baseline; compare virtual anatomical anchor, adaptive noise/gating, visibility-aware prediction and selective model fusion on independently annotated held-out recordings. Keep LiteRT comparison separate and do not alter SDK scoring until contact accuracy is validated.

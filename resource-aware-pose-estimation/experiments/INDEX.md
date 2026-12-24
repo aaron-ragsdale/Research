@@ -16,7 +16,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | PILOT-05C | 2026-12-24 | Live gameplay, wrist repeat | 30-second round | Measured |
 | PILOT-06 | 2026-12-24 | Paired hand-anchor trace | 2,910 hand observations; 1,749 paired gameplay steps | Measured |
 | NEXT-01 | TBD | Device profiling and sustained execution | Hardware profile, model/backend repeats with reversed/randomized order | Planned |
-| NEXT-02 | 2026-12-24 onward | Temporal tracking ablation | Raw/wrist, One Euro, Kalman and anatomically gated Kalman | In progress |
+| NEXT-02 | 2026-12-24 | [Temporal tracking pilot synthesis](2026-12-24-temporal-summary.md) | Nine tasks, four matched estimators; confirmatory evaluation pending | Exploratory measured |
 | NEXT-02-A | 2026-12-24 | [Stationary first recording](2026-12-24-temporal-stationary.md) | 300 frames, 4 matched policies | Exploratory measured |
 | NEXT-02-B | 2026-12-24 | [Wrist rotation recording](2026-12-24-temporal-rotation.md) | 299 frames, 4 matched policies, side-specific comparison | Exploratory measured |
 | NEXT-02-C | 2026-12-24 | [Slow reaching recording](2026-12-24-temporal-slow.md) | 299 frames; first hybrid rejections; matched availability comparison | Exploratory measured |
@@ -25,6 +25,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-02-F | 2026-12-24 | [Camera-edge recording](2026-12-24-temporal-edge.md) | 300 frames; full availability and no large steps | Exploratory measured |
 | NEXT-02-G | 2026-12-24 | [Hands crossing face recording](2026-12-24-temporal-face.md) | 300 frames; one predicted replacement, acquisition-only missing | Exploratory measured |
 | NEXT-02-H | 2026-12-24 | [Arms crossing recording](2026-12-24-temporal-cross.md) | 300 frames; asymmetric dropouts and partial recovery | Exploratory measured |
+| NEXT-02-I | 2026-12-24 | [Reentry recording](2026-12-24-temporal-reentry.md) | 296 frames; prediction and remaining gaps | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
@@ -51,6 +52,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-02-F | temporal-edge-2026-12-24T20-01-08.706Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 | NEXT-02-G | temporal-face-2026-12-24T20-10-28.849Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 | NEXT-02-H | temporal-cross-2026-12-24T20-13-50.311Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
+| NEXT-02-I | temporal-reentry-2026-12-24T20-15-06.687Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 
 Other implemented tools without validated pilot data: CVModelLab LiteRT runtime benchmark (4d81c8e); CVTrainingStudio export workflow (09f9ffc); CVModelLab hardware profile and sustained replay (e9e4d79). These remain pending experiments, not reported performance claims.
 
