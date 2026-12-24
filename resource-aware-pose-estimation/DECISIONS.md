@@ -115,3 +115,8 @@ Implemented [prospective hand-anchor protocol](protocols/virtual-hand-anchors.md
 ### Lighting as a confound and design variable (2026-12-24)
 
 Developer reports simulated hand and models improved with better lighting. [Repeat telemetry](experiments/2026-12-24-anchor-runtime-repeats.md) shows projectedEuro median luma 107→111 and mean window both-hands fraction 78.23%→96.51%, across different rounds of unequal duration. This is not a causal effect estimate. Retain projection controls and compare fixed-light algorithm conditions plus separate repeated illumination conditions with labels. Do not promote any anchor yet.
+
+
+### First matched spatial stationary recording (2026-12-24)
+
+[Results](experiments/2026-12-24-spatial-stationary.md): source 640×480, 100 frames. Full-frame hand detector returned two candidates every frame but pose-based identity association retained 167/200, left 67/right 100. ROI retained 175/200 but took 33.75 ms median vs 23.20 ms full; on 131 common wrist steps p95 full 7.39 vs ROI 14.41 px and raw pose 19.68. No reference labels. Pose wrist often differs substantially from hand wrist; audit association and crop placement rather than blame detector. User prioritizes gamma/contrast trials; keep preprocessing ablation separate from identity changes. No SDK change.

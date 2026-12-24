@@ -1,0 +1,159 @@
+{
+  "file": "spatial-stationary-2026-12-24T21-57-37.770Z.csv",
+  "sha256": "d6f66a8c9efc1d5092136ab26420d3a579bfa90f7e5d2f9e14851b6ccf90cbd1",
+  "frames": 100,
+  "source_size": [
+    640,
+    480
+  ],
+  "duration_ms": 9895.900000000373,
+  "methods": {
+    "poseWrist": {
+      "valid": 200,
+      "possible": 200,
+      "per_side_valid": {
+        "left": 100,
+        "right": 100
+      },
+      "common_step_pairs": 131,
+      "common_step_p95_px": 19.684560645065552,
+      "labels": 0
+    },
+    "wristEuro": {
+      "valid": 200,
+      "possible": 200,
+      "per_side_valid": {
+        "left": 100,
+        "right": 100
+      },
+      "common_step_pairs": 131,
+      "common_step_p95_px": 12.126904753297623,
+      "labels": 0
+    },
+    "wristKalman": {
+      "valid": 200,
+      "possible": 200,
+      "per_side_valid": {
+        "left": 100,
+        "right": 100
+      },
+      "common_step_pairs": 131,
+      "common_step_p95_px": 16.96397114841059,
+      "labels": 0
+    },
+    "fullWrist": {
+      "valid": 167,
+      "possible": 200,
+      "per_side_valid": {
+        "right": 100,
+        "left": 67
+      },
+      "common_step_pairs": 131,
+      "common_step_p95_px": 7.3930991971441165,
+      "labels": 0
+    },
+    "roiWrist": {
+      "valid": 175,
+      "possible": 200,
+      "per_side_valid": {
+        "right": 97,
+        "left": 78
+      },
+      "common_step_pairs": 131,
+      "common_step_p95_px": 14.4102444796377,
+      "labels": 0
+    },
+    "fullPalm": {
+      "valid": 167,
+      "possible": 200,
+      "per_side_valid": {
+        "right": 100,
+        "left": 67
+      },
+      "common_step_pairs": 131,
+      "common_step_p95_px": 7.1249497360312555,
+      "labels": 0
+    },
+    "roiPalm": {
+      "valid": 175,
+      "possible": 200,
+      "per_side_valid": {
+        "right": 97,
+        "left": 78
+      },
+      "common_step_pairs": 131,
+      "common_step_p95_px": 9.156396463737217,
+      "labels": 0
+    }
+  },
+  "candidate_counts": {
+    "full_candidates": {
+      "2": 100
+    },
+    "roi_candidates": {
+      "0": 1,
+      "1": 16,
+      "2": 83
+    },
+    "roi_calls": {
+      "2": 100
+    }
+  },
+  "timing_ms": {
+    "pose_ms": {
+      "p50": 10.75,
+      "p95": 12.419999998807906,
+      "first_frame": 476.29999999701977
+    },
+    "full_hand_ms": {
+      "p50": 23.199999999254942,
+      "p95": 26.804999997094274,
+      "first_frame": 414.29999999701977
+    },
+    "roi_hand_ms": {
+      "p50": 33.75,
+      "p95": 38.00999999977648,
+      "first_frame": 23.700000002980232
+    }
+  },
+  "differences": {
+    "left": {
+      "poseWrist_fullWrist": {
+        "pairs": 67,
+        "median_px": 85.85313451843516
+      },
+      "poseWrist_fullPalm": {
+        "pairs": 67,
+        "median_px": 14.431415795960422
+      },
+      "fullWrist_roiWrist": {
+        "pairs": 52,
+        "median_px": 15.752722303502583
+      },
+      "fullPalm_roiPalm": {
+        "pairs": 52,
+        "median_px": 4.1305230157731145
+      },
+      "assigned_full_wrist_outside_roi": 24
+    },
+    "right": {
+      "poseWrist_fullWrist": {
+        "pairs": 100,
+        "median_px": 68.24163653478291
+      },
+      "poseWrist_fullPalm": {
+        "pairs": 100,
+        "median_px": 27.276034832400153
+      },
+      "fullWrist_roiWrist": {
+        "pairs": 97,
+        "median_px": 8.585331195457236
+      },
+      "fullPalm_roiPalm": {
+        "pairs": 97,
+        "median_px": 2.779899921981853
+      },
+      "assigned_full_wrist_outside_roi": 0
+    }
+  }
+}

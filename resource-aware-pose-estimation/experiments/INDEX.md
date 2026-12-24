@@ -30,6 +30,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-02-J1 | 2026-12-24 | [Projected hand live game pilot](2026-12-24-projected-hand-game.md) | 422 active hand rows, 293 common steps; negative preliminary result | Exploratory measured |
 | NEXT-02-J2 | 2026-12-24 | [Three anchor runtime repeats](2026-12-24-anchor-runtime-repeats.md) | 89 active telemetry windows, three modes; no spatial reference | Exploratory measured |
 | NEXT-03-S1 | 2026-12-24 | [Matched spatial estimation](../protocols/spatial-estimation.md) | Pose wrist controls, full-frame and cropped hand model, annotations | Implemented; live data pending |
+| NEXT-03-S1-A | 2026-12-24 | [Stationary spatial pilot](2026-12-24-spatial-stationary.md) | 100 matched source frames; hand association and ROI tradeoffs | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
