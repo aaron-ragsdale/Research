@@ -75,3 +75,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Direction reversal and legitimate acceleration (2026-12-24)
 
 [Direction reversal pilot](experiments/2026-12-24-temporal-reverse.md): hybrid rejected 68 raw observations (61 extreme innovation, 7 anatomy+innovation), predicted 50 and withheld 18. On common consecutive steps, >60 px counts raw/Euro/Kalman/hybrid = 54/19/12/6, but hybrid raw disagreement rose to 43.74 px left and 35.85 px right. Legitimate abrupt acceleration may violate constant-velocity assumptions; accuracy is unknown. Future controlled evaluation: adaptive process noise, geometry/confidence-informed gating, independent labels and hit timing. Keep current tests unchanged. No SDK changes.
+
+### Camera-edge pilot did not reproduce large jumps (2026-12-24)
+
+[Camera-edge pilot](experiments/2026-12-24-temporal-edge.md): all policies had full valid wrist availability, no >60 px steps and no hybrid gate activation. One Euro p95 left/right 7.99/7.57 px vs raw 11.97/10.62 px. Exact image size absent; cannot establish proximity to boundary or isolate edge effects. Matched central/edge movements and occlusion/orientation comparisons needed. Keep current tests unchanged; no SDK changes.
