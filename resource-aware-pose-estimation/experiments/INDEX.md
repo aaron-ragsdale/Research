@@ -40,7 +40,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-S2-A | 2026-12-24 | [Rapid adaptive refinement baseline](2026-12-24-refinement-rapid.md) | 150 source frames; 53 vs 300 calls; no reference labels | Exploratory measured |
 | NEXT-03-CAM1 | 2026-12-24 | [External webcam gameplay observation](2026-12-24-camera-game.md) | Two 30-window runs, 640×360; self-reported camera identity; no reference labels | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
-| NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
+| NEXT-04 | TBD | [Hardware-aware reference, constraint and recovery](../protocols/hardware-aware-evaluation.md) | Favorable raw reference, isolated constraints, fixed and adaptive recovery, then combined and cross-device tests | Proposed |
 
 ## Source-to-experiment mapping
 

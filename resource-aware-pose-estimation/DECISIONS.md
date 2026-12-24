@@ -155,3 +155,7 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### External webcam gameplay observation (2026-12-24)
 
 [Results](experiments/2026-12-24-camera-game.md): user reported substantially better gameplay with EMEET C960, same 640×360 actual capture. Compared with earlier original-anchor pilot at similar nominal configuration, 30 active windows each; median inference 27.60→21.475 ms, mean window two-hand eligibility 99.25→100%, median pose FPS 29.5→29, rendering 60 both, skipped/observed 2.97→1.90%. Distinct sessions, application revisions, movements and unmeasured imaging/browser conditions; no causal or spatial accuracy claim. Camera identification not exported. Add camera selection/metadata to planned SDK and benchmark interfaces; alternate cameras at matched resolution, then vary resolution separately; evaluate reference landmarks and game events. No SDK change.
+
+### Hardware-aware reference and recovery design (2026-12-24)
+
+[Proposed protocol](protocols/hardware-aware-evaluation.md): favorable raw reference (external webcam, good lighting, GPU worker, full-rate pose and no optional enhancement/filters), isolated constraints, paired raw/fixed/adaptive comparisons under each constraint, then preplanned factor combinations and cross-device testing. Use ground-truth and task metrics separately from favorable reference, log actual capture and execution settings, freeze acceptance margins on development data, and include adaptation overhead. No new measurements, causal claims or SDK changes.
