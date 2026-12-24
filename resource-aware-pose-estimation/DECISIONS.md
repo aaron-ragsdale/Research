@@ -55,3 +55,7 @@ Living log of technical decisions, evidence, limitations and criteria for revisi
 ### Temporal benchmark capture/evaluation validation fix (2026-12-24)
 
 Initial live recording reached evaluation but the acceleration-noise field rejected the intended 1200 px/s² default (minimum 50, increment 100). [Fix 2c6f8c3](https://github.com/aaron-ragsdale/CVModelLab/commit/2c6f8c3edd8667d6abf7f9ac383099a050784136) uses a 50-unit increment, verifies each HTML input default with a sixth automated test, and allows raw JSON export even when evaluation fails. The workaround for the old loaded version is 1250; these settings must be identified correctly if comparing data. No empirical result has been inferred from the failed evaluation.
+
+### First matched stationary capture (2026-12-24)
+
+[Stationary pilot](experiments/2026-12-24-temporal-stationary.md): One Euro reduced p95 frame-to-frame step magnitude 66.8% versus raw, but overall within-side RMS spread only 7.6%; Kalman and Hybrid produced identical outputs because no gating/prediction was triggered. No independent reference or filter settings JSON supplied. Retain all methods; prioritize rapid movement and occlusion before model selection. No SDK changes.

@@ -16,7 +16,8 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | PILOT-05C | 2026-12-24 | Live gameplay, wrist repeat | 30-second round | Measured |
 | PILOT-06 | 2026-12-24 | Paired hand-anchor trace | 2,910 hand observations; 1,749 paired gameplay steps | Measured |
 | NEXT-01 | TBD | Device profiling and sustained execution | Hardware profile, model/backend repeats with reversed/randomized order | Planned |
-| NEXT-02 | TBD | Temporal tracking ablation | Raw/wrist, One Euro, Kalman and anatomically gated Kalman | Prototype implemented; measurements pending |
+| NEXT-02 | 2026-12-24 onward | Temporal tracking ablation | Raw/wrist, One Euro, Kalman and anatomically gated Kalman | In progress |
+| NEXT-02-A | 2026-12-24 | [Stationary first recording](2026-12-24-temporal-stationary.md) | 300 frames, 4 matched policies | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
