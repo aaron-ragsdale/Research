@@ -151,3 +151,7 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### First actual adaptive schedule result (2026-12-24)
 
 [Rapid baseline](experiments/2026-12-24-refinement-rapid.md): adaptive 53 calls vs continuous 300 (82.3% reduction); 20 vs 136 accepted hand refinements; ROI summed processing 1429.3 vs 6565.4 ms (78.2% reduction), all fused outputs available due pose fallback. No wrist reference labels, no accuracy equivalence claim. Adaptive p95 total 73.07 ms, offline; no claim live 30 FPS. User reports prior webcam baseline, model not exported. Compare external webcam at matched resolution and label visible wrists. No SDK changes.
+
+### External webcam gameplay observation (2026-12-24)
+
+[Results](experiments/2026-12-24-camera-game.md): user reported substantially better gameplay with EMEET C960, same 640×360 actual capture. Compared with earlier original-anchor pilot at similar nominal configuration, 30 active windows each; median inference 27.60→21.475 ms, mean window two-hand eligibility 99.25→100%, median pose FPS 29.5→29, rendering 60 both, skipped/observed 2.97→1.90%. Distinct sessions, application revisions, movements and unmeasured imaging/browser conditions; no causal or spatial accuracy claim. Camera identification not exported. Add camera selection/metadata to planned SDK and benchmark interfaces; alternate cameras at matched resolution, then vary resolution separately; evaluate reference landmarks and game events. No SDK change.

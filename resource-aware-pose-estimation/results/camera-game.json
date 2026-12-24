@@ -1,0 +1,102 @@
+{
+  "scope": "Exploratory two-session comparison. Camera identity reported by user, not exported; baseline original anchor documented in PILOT-05A but absent from older schema. No independent reference labels.",
+  "runs": [
+    {
+      "camera_reported": "built-in (historical baseline)",
+      "filename": "reach-performance-2026-12-24T18-19-28-276Z.csv",
+      "sha256": "748a357480e1cc450a853b1ca88d9be88fa6dc491556020a2d6efda51b05b9ef",
+      "active_windows": 30,
+      "active_elapsed_ms": [
+        12150,
+        41417
+      ],
+      "configuration": [
+        {
+          "sdk_version": "0.10.36-rc.20260613",
+          "engine": "worker",
+          "delegate": "GPU",
+          "requested_engine": "auto",
+          "requested_delegate": "GPU",
+          "model": "smooth",
+          "camera_width": 640,
+          "camera_height": 360,
+          "enhancement": false,
+          "light_mode": "off",
+          "game_mode": "classic"
+        }
+      ],
+      "median_window_metrics": {
+        "camera_fps": 30,
+        "pose_fps": 29.5,
+        "render_fps": 60,
+        "inference_median_ms": 27.599999997764826,
+        "inference_p95_ms": 30.550000000745058,
+        "frame_age_p95_ms": 31.700000004469985,
+        "preprocess_p95_ms": 0,
+        "round_trip_p95_ms": 30.799999997019768,
+        "render_gap_p95_ms": 17.599999999998545,
+        "luma": 108
+      },
+      "mean_window_two_hands_fraction": 0.9925037481259371,
+      "windows_full_two_hands": 27,
+      "window_counts": {
+        "observed_frames": 909,
+        "submitted_frames": 882,
+        "accepted_frames": 882,
+        "skipped_frames": 27,
+        "stale_results": 0,
+        "overwritten_results": 0,
+        "render_gaps_over_50ms": 0
+      }
+    },
+    {
+      "camera_reported": "EMEET C960 external USB",
+      "filename": "reach-performance-2026-12-24T22-41-42-429Z.csv",
+      "sha256": "9d62d4fa19e5f96e40201e33ff6ea0654140174cd9c735edb2c9430136b89a1d",
+      "active_windows": 30,
+      "active_elapsed_ms": [
+        13107,
+        42407
+      ],
+      "configuration": [
+        {
+          "sdk_version": "0.10.36-rc.20260613",
+          "engine": "worker",
+          "delegate": "GPU",
+          "requested_engine": "auto",
+          "requested_delegate": "GPU",
+          "model": "smooth",
+          "camera_width": 640,
+          "camera_height": 360,
+          "hand_anchor": "fingers",
+          "enhancement": false,
+          "light_mode": "off",
+          "game_mode": "classic"
+        }
+      ],
+      "median_window_metrics": {
+        "camera_fps": 29.5,
+        "pose_fps": 29,
+        "render_fps": 60,
+        "inference_median_ms": 21.475000001490116,
+        "inference_p95_ms": 24.50000000372529,
+        "frame_age_p95_ms": 29.00000000521686,
+        "preprocess_p95_ms": 0,
+        "round_trip_p95_ms": 24.75,
+        "render_gap_p95_ms": 17.450000000000728,
+        "luma": 107
+      },
+      "mean_window_two_hands_fraction": 1,
+      "windows_full_two_hands": 30,
+      "window_counts": {
+        "observed_frames": 895,
+        "submitted_frames": 878,
+        "accepted_frames": 877,
+        "skipped_frames": 17,
+        "stale_results": 0,
+        "overwritten_results": 0,
+        "render_gaps_over_50ms": 0
+      }
+    }
+  ]
+}
