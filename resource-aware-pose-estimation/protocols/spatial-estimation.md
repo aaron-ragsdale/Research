@@ -16,3 +16,8 @@ Start Lite/GPU, 720p request, 10 FPS sample, ROI 2.1×. Record rotation, rapid r
 
 ## Validation
 Nine automated synthetic and mocked-worker tests pass; JS syntax and static DOM references checked. Chromium executable missing in execution environment, so no end-to-end browser test or real inference verification yet. No ReactionTimeCV or SDK changes.
+
+
+## Lighting control and robustness extension
+
+After the developer reported better tracking under improved illumination, record lighting configuration (front/side/backlight, ambient setting, actual camera resolution, exposure if exposed by browser) separately. Compare methods on identical images within each condition; repeat the same movement under good diffuse light, lower light and backlight in counterbalanced order. Record manually or via camera/luma profiling until spatial lab has illumination telemetry. Use measured wrist/palm labels, conditional coverage, identity errors, and recovery; do not treat global luma as physical illuminance or label accuracy. Software enhancement should be a separate ablation, not silently enabled.

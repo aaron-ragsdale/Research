@@ -110,3 +110,8 @@ Implemented [prospective hand-anchor protocol](protocols/virtual-hand-anchors.md
 ### Matched hand refinement lab implementation (2026-12-24)
 
 [Spatial estimation protocol](protocols/spatial-estimation.md), CVModelLab 846b752. New separate lab captures source images before sequential matched evaluation; pose VIDEO and stateless full-frame/ROI hand inference, visible wrist association, independent wrist and palm labels, offline timing. Nine synthetic/mocked worker tests passed; browser executable missing, real live inference not verified. Do not treat offline component timing as achieved FPS or accuracy. ReactionTimeCV and SDK unchanged.
+
+
+### Lighting as a confound and design variable (2026-12-24)
+
+Developer reports simulated hand and models improved with better lighting. [Repeat telemetry](experiments/2026-12-24-anchor-runtime-repeats.md) shows projectedEuro median luma 107→111 and mean window both-hands fraction 78.23%→96.51%, across different rounds of unequal duration. This is not a causal effect estimate. Retain projection controls and compare fixed-light algorithm conditions plus separate repeated illumination conditions with labels. Do not promote any anchor yet.

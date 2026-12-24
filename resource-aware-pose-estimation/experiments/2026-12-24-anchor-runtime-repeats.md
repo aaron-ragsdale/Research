@@ -23,3 +23,17 @@ Reproduce with `python analysis/summarize_anchor_runtime.py CSV1 CSV2 CSV3`. [Ag
 2. Compare measured wrist raw/Euro/Kalman, direct full-frame hand model, and pose-guided hand-region inference from original high-resolution source pixels (not upscaled low-resolution pixels). Choose a consistent palm or wrist reference per accuracy endpoint. Use padded ROIs and full-frame reacquisition; preserve identity and reject stale/occluded predictions for scoring.
 3. Evaluate continuous pose+hands versus scheduled/uncertainty-triggered refinement at matched compute budgets. Measure crop misses, hand identity switches, pixel error and normalized error, occlusion recovery, latency/lag, missed/false hits, device throughput and sustained execution. Optical flow is a separate optional ablation, not a synthetic substitute for true hand observations.
 4. Freeze thresholds before held-out evaluation, counterbalance game conditions and separate subjective experience from quantitative outcomes. No SDK or game changes made.
+
+
+## Lighting context supplied by the developer (2026-12-24)
+
+The developer reported that improved lighting made the models, including the simulated hand, work substantially better on later trials. Retrospective telemetry supports an association, not a causal estimate:
+
+| Trial | Median reported luma (0–255) | Active window luma range | Mean window both-hands fraction |
+|---|---:|---:|---:|
+| NEXT-02-J1, projectedEuro (earlier) | 107 | 104–110 | 78.23% |
+| NEXT-02-J2, wristEuro | 113 | 107–119 | 99.78% |
+| NEXT-02-J2, projected | 113.5 | 108–116 | 97.78% |
+| NEXT-02-J2, projectedEuro | 111 | 108–115 | 96.51% |
+
+All report light_mode=off (software enhancement disabled); illumination was not experimentally randomized or measured in lux, and luma is an image statistic affected by exposure, clothing, background, and camera response. Later runs differ in active duration and movements, so the 18.28 percentage-point projectedEuro difference is descriptive (rounded) and may also reflect task/occlusion differences. No synchronized spatial ground truth. Do not conclude the projection is intrinsically inferior or that lighting alone explains improvement. Retain projected variants as research conditions; hold camera/framing/lighting fixed for algorithm comparison and separately vary lighting with repeated counterbalanced trials. Log actual luma and lighting arrangement, report coverage, reference error, association, and latency; record camera exposure if available.
