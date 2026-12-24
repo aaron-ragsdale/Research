@@ -34,6 +34,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-S1-L | 2026-12-24 | [Matched preprocessing ablation](../protocols/spatial-estimation.md) | Raw, gamma, contrast, combined; same capture/labels | Implemented; live data pending |
 | NEXT-03-L1 | 2026-12-24 | [Live gamma gameplay pilot](2026-12-24-gamma-game.md) | 60 active gamma windows; user perceived improvement, lower reported availability/throughput | Exploratory measured |
 | NEXT-03-S1-L-A | 2026-12-24 | [Rapid reaching matched lighting](2026-12-24-spatial-rapid-lighting.md) | 100 matched 720p frames, four preprocessing modes, no labels | Exploratory measured |
+| NEXT-03-L2 | 2026-12-24 | [Adaptive gamma trial](../protocols/spatial-estimation.md) | Conditional low-light enhancement and throughput/coverage guard | Implemented; live measurement pending |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
