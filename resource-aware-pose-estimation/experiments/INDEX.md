@@ -26,7 +26,8 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-02-G | 2026-12-24 | [Hands crossing face recording](2026-12-24-temporal-face.md) | 300 frames; one predicted replacement, acquisition-only missing | Exploratory measured |
 | NEXT-02-H | 2026-12-24 | [Arms crossing recording](2026-12-24-temporal-cross.md) | 300 frames; asymmetric dropouts and partial recovery | Exploratory measured |
 | NEXT-02-I | 2026-12-24 | [Reentry recording](2026-12-24-temporal-reentry.md) | 296 frames; prediction and remaining gaps | Exploratory measured |
-| NEXT-02-J | 2026-12-24 onward | [Virtual hand anchor ablation](../protocols/virtual-hand-anchors.md) | Eight matched anchor configurations; experimental game integration | Implemented; live measurements pending |
+| NEXT-02-J | 2026-12-24 onward | [Virtual hand anchor ablation](../protocols/virtual-hand-anchors.md) | Eight matched anchor configurations; experimental game integration | Implemented; initial game pilot below; annotated ablation pending |
+| NEXT-02-J1 | 2026-12-24 | [Projected hand live game pilot](2026-12-24-projected-hand-game.md) | 422 active hand rows, 293 common steps; negative preliminary result | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
@@ -54,6 +55,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-02-G | temporal-face-2026-12-24T20-10-28.849Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 | NEXT-02-H | temporal-cross-2026-12-24T20-13-50.311Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 | NEXT-02-I | temporal-reentry-2026-12-24T20-15-06.687Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
+| NEXT-02-J1 | reach-anchor-trace-2026-12-24T20-47-37-441Z.csv; reach-performance-2026-12-24T20-47-35-786Z.csv | ReactionTimeCV e2df854; selected projectedEuro, eight matched candidates |
 
 Other implemented tools without validated pilot data: CVModelLab LiteRT runtime benchmark (4d81c8e); CVTrainingStudio export workflow (09f9ffc); CVModelLab hardware profile and sustained replay (e9e4d79). These remain pending experiments, not reported performance claims.
 

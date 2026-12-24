@@ -1,0 +1,82 @@
+{
+  "sources": {
+    "reach-anchor-trace-2026-12-24T20-47-37-441Z.csv": "bc2e7baa919a7fbd9ebbb985222d1adf25838e3bb8fabaaebb301dc4da8775ea",
+    "reach-performance-2026-12-24T20-47-35-786Z.csv": "ad336b9c171a96bee9b0ec7764740521a3763c3686855722815113d19de8d2ee"
+  },
+  "trace_rows": 36000,
+  "performance_windows": 653,
+  "active_rows": 422,
+  "active_windows": 7,
+  "active_elapsed_ms": [
+    31807,
+    38908
+  ],
+  "common_steps": 293,
+  "methods": {
+    "fingers": {
+      "finite_positions": 348,
+      "common_p95_px": 110.58,
+      "common_steps_gt60": 31
+    },
+    "wrist": {
+      "finite_positions": 348,
+      "common_p95_px": 99.41,
+      "common_steps_gt60": 25
+    },
+    "wristEuro": {
+      "finite_positions": 348,
+      "common_p95_px": 47.34,
+      "common_steps_gt60": 7
+    },
+    "wristKalman": {
+      "finite_positions": 348,
+      "common_p95_px": 36.79,
+      "common_steps_gt60": 4
+    },
+    "wristHybrid": {
+      "finite_positions": 344,
+      "common_p95_px": 36.89,
+      "common_steps_gt60": 6
+    },
+    "projected": {
+      "finite_positions": 347,
+      "common_p95_px": 115.18,
+      "common_steps_gt60": 32
+    },
+    "projectedGuarded": {
+      "finite_positions": 321,
+      "common_p95_px": 115.18,
+      "common_steps_gt60": 32
+    },
+    "projectedEuro": {
+      "finite_positions": 321,
+      "common_p95_px": 65.54,
+      "common_steps_gt60": 18
+    }
+  },
+  "guard_reasons": {
+    "accepted": 321,
+    "missing wrist or elbow": 74,
+    "forearm collapse": 22,
+    "degenerate forearm": 4,
+    "out of bounds": 1
+  },
+  "selected_score_eligible": 321,
+  "median_window_summaries": {
+    "camera_fps": 30,
+    "render_fps": 60,
+    "pose_fps": 29.5,
+    "inference_median_ms": 27.75,
+    "inference_p95_ms": 30,
+    "frame_age_p95_ms": 31.099999999998545,
+    "render_gap_p95_ms": 17.5
+  },
+  "window_counts": {
+    "observed_frames": 212,
+    "submitted_frames": 209,
+    "accepted_frames": 209,
+    "skipped_frames": 3,
+    "stale_results": 0
+  },
+  "anchor_work_p95_ms": 0.1
+}

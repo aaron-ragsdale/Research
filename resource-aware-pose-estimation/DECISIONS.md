@@ -95,3 +95,8 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Experimental simulated-hand and live filtering integration (2026-12-24)
 
 Implemented [prospective hand-anchor protocol](protocols/virtual-hand-anchors.md), CVModelLab bb3a270 and ReactionTimeCV e2df854. Original control remains default; added matched projected, guarded and filtered variants plus streamed wrist controls. Predicted wrist points cannot independently score, no personal record updates in experimental modes. Forearm shortening can be legitimate; current rejection/extension values provisional. 17 synthetic/static checks passed, local browser executable unavailable; live test pending. No new accuracy or performance result or SDK default claim.
+
+
+### Projected hand preliminary live negative result (2026-12-24)
+
+[NEXT-02-J1](experiments/2026-12-24-projected-hand-game.md): selected guarded + Euro projected hand felt worse to developer. In ~7 seconds active gameplay, common-step p95 65.54 px projectedEuro vs 47.34 px wristEuro, >60 px steps 18 vs 7 (293 common pairs); 321 vs 348 finite positions (422 potential observations). Geometry guard rejected 26 additional positions versus raw projection. Runtime median window pose rate 29.5 FPS; all-anchor processing p95 0.10 ms. No independent reference or event data, so displacement cannot establish accuracy. Do not promote fixed extrapolation as default. Retain experimental modes for research; next compare wrist Euro, ordinary Kalman, and original control in matched gameplay with event/latency metrics. Keep SDK unchanged until validation.
