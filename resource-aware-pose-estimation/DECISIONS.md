@@ -79,3 +79,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Camera-edge pilot did not reproduce large jumps (2026-12-24)
 
 [Camera-edge pilot](experiments/2026-12-24-temporal-edge.md): all policies had full valid wrist availability, no >60 px steps and no hybrid gate activation. One Euro p95 left/right 7.99/7.57 px vs raw 11.97/10.62 px. Exact image size absent; cannot establish proximity to boundary or isolate edge effects. Matched central/edge movements and occlusion/orientation comparisons needed. Keep current tests unchanged; no SDK changes.
+
+### Hands crossing face (2026-12-24)
+
+[Face-crossing pilot](experiments/2026-12-24-temporal-face.md): 595/600 valid observations across all methods, only initial right acquisition missing; all filters reduced >60 px steps from 3 to zero. One extreme-innovation rejection and predicted replacement was 95.87 px from raw; no ground truth to determine cause. Does not reproduce large live-game disruption; compare matched pose/anchor/game outputs and annotate occlusion before attribution. Keep parameters frozen. No SDK changes.

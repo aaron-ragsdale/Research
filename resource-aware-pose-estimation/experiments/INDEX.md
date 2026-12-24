@@ -23,6 +23,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-02-D | 2026-12-24 | [Rapid reaching recording](2026-12-24-temporal-rapid.md) | 298 frames; high-speed displacement and out-of-bounds outputs | Exploratory measured |
 | NEXT-02-E | 2026-12-24 | [Direction reversal recording](2026-12-24-temporal-reverse.md) | 299 frames; strong gating and reduced availability | Exploratory measured |
 | NEXT-02-F | 2026-12-24 | [Camera-edge recording](2026-12-24-temporal-edge.md) | 300 frames; full availability and no large steps | Exploratory measured |
+| NEXT-02-G | 2026-12-24 | [Hands crossing face recording](2026-12-24-temporal-face.md) | 300 frames; one predicted replacement, acquisition-only missing | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
@@ -47,6 +48,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-02-D | temporal-rapid-2026-12-24T19-31-21.294Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 | NEXT-02-E | temporal-reverse-2026-12-24T19-39-38.318Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 | NEXT-02-F | temporal-edge-2026-12-24T20-01-08.706Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
+| NEXT-02-G | temporal-face-2026-12-24T20-10-28.849Z.csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 
 Other implemented tools without validated pilot data: CVModelLab LiteRT runtime benchmark (4d81c8e); CVTrainingStudio export workflow (09f9ffc); CVModelLab hardware profile and sustained replay (e9e4d79). These remain pending experiments, not reported performance claims.
 
