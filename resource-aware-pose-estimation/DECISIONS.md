@@ -71,3 +71,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Rapid reaching and filter overshoot risk (2026-12-24)
 
 [Rapid reaching pilot](experiments/2026-12-24-temporal-rapid.md): One Euro lowest median step for both sides; Kalman variants fewer >60 px steps, but both reported three invalid out-of-bounds left outputs; hybrid rejected six measurements in total and had larger maxima than ordinary Kalman on both sides. No independent accuracy or lag reference. Keep parameter values and policies unchanged; test reversals, edge and occlusion before selecting. Treat out-of-bounds/withheld outputs as availability failures; assess contact error separately. No SDK change.
+
+### Direction reversal and legitimate acceleration (2026-12-24)
+
+[Direction reversal pilot](experiments/2026-12-24-temporal-reverse.md): hybrid rejected 68 raw observations (61 extreme innovation, 7 anatomy+innovation), predicted 50 and withheld 18. On common consecutive steps, >60 px counts raw/Euro/Kalman/hybrid = 54/19/12/6, but hybrid raw disagreement rose to 43.74 px left and 35.85 px right. Legitimate abrupt acceleration may violate constant-velocity assumptions; accuracy is unknown. Future controlled evaluation: adaptive process noise, geometry/confidence-informed gating, independent labels and hit timing. Keep current tests unchanged. No SDK changes.
