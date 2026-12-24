@@ -1,0 +1,586 @@
+{
+  "filename": "spatial-rapid-lighting-comparison-2026-12-24T22-10-30.675Z.csv",
+  "sha256": "d0efe909304f3115310800cd95636e1d80c01d29272bc3209121871672f2d46f",
+  "raw_luma_matches_all_conditions": true,
+  "conditions": {
+    "raw": {
+      "frames": 100,
+      "elapsed_ms": 9895.666,
+      "source_size": [
+        1280,
+        720
+      ],
+      "timing_p50": {
+        "pose_ms": 19.199999999254942,
+        "full_hand_ms": 22.849999997764826,
+        "roi_hand_ms": 35.30000000447035,
+        "preprocess_ms": 26.74999999627471
+      },
+      "timing_p95": {
+        "pose_ms": 40.72000000290573,
+        "full_hand_ms": 31.70999999418854,
+        "roi_hand_ms": 65.22499999441206,
+        "preprocess_ms": 54.52999999970198
+      },
+      "pose_plus_preprocessing_p50_ms": 46.45000000298023,
+      "luma_window_medians": {
+        "raw_luma": 107.58421820746527,
+        "output_luma": 107.58421820746527,
+        "raw_p02": 25,
+        "raw_p98": 209,
+        "output_p02": 25,
+        "output_p98": 209,
+        "raw_dark_fraction": 0.00017523871527774999,
+        "output_dark_fraction": 0.00017523871527774999,
+        "raw_bright_fraction": 0.00461371527777775,
+        "output_bright_fraction": 0.00461371527777775
+      },
+      "full_detection_counts": {
+        "0": 22,
+        "1": 62,
+        "2": 16
+      },
+      "roi_detection_counts": {
+        "0": 15,
+        "1": 57,
+        "2": 28
+      },
+      "full_candidates_total": 94,
+      "roi_candidates_total": 113,
+      "roi_calls": 200,
+      "methods": {
+        "poseWrist": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 130.34115724068545
+        },
+        "wristEuro": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 120.99250169357897
+        },
+        "wristKalman": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 128.73112587204798
+        },
+        "fullWrist": {
+          "valid": 94,
+          "possible": 200,
+          "side_valid": {
+            "right": 61,
+            "left": 33
+          },
+          "labels": 0,
+          "own_p95_step": 51.67426734172753
+        },
+        "roiWrist": {
+          "valid": 113,
+          "possible": 200,
+          "side_valid": {
+            "right": 65,
+            "left": 48
+          },
+          "labels": 0,
+          "own_p95_step": 57.69416630024661
+        },
+        "fullPalm": {
+          "valid": 94,
+          "possible": 200,
+          "side_valid": {
+            "right": 61,
+            "left": 33
+          },
+          "labels": 0,
+          "own_p95_step": 59.20929116326761
+        },
+        "roiPalm": {
+          "valid": 113,
+          "possible": 200,
+          "side_valid": {
+            "right": 65,
+            "left": 48
+          },
+          "labels": 0,
+          "own_p95_step": 69.244472763123
+        }
+      }
+    },
+    "gamma": {
+      "frames": 100,
+      "elapsed_ms": 9895.666,
+      "source_size": [
+        1280,
+        720
+      ],
+      "timing_p50": {
+        "pose_ms": 30.75,
+        "full_hand_ms": 26.699999999254942,
+        "roi_hand_ms": 33.5,
+        "preprocess_ms": 149.30000000074506
+      },
+      "timing_p95": {
+        "pose_ms": 35.72000000290573,
+        "full_hand_ms": 35.30499999709427,
+        "roi_hand_ms": 46.464999998360874,
+        "preprocess_ms": 157.31500000432135
+      },
+      "pose_plus_preprocessing_p50_ms": 180.10000000149012,
+      "luma_window_medians": {
+        "raw_luma": 107.58421820746527,
+        "output_luma": 141.09730305989584,
+        "raw_p02": 25,
+        "raw_p98": 209,
+        "output_p02": 56,
+        "output_p98": 224,
+        "raw_dark_fraction": 0.00017523871527774999,
+        "output_dark_fraction": 0,
+        "raw_bright_fraction": 0.00461371527777775,
+        "output_bright_fraction": 0.00614312065972215
+      },
+      "full_detection_counts": {
+        "0": 23,
+        "1": 58,
+        "2": 19
+      },
+      "roi_detection_counts": {
+        "0": 16,
+        "1": 51,
+        "2": 33
+      },
+      "full_candidates_total": 96,
+      "roi_candidates_total": 117,
+      "roi_calls": 200,
+      "methods": {
+        "poseWrist": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 135.72692626669956
+        },
+        "wristEuro": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 120.46616028746269
+        },
+        "wristKalman": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 125.63525696294138
+        },
+        "fullWrist": {
+          "valid": 96,
+          "possible": 200,
+          "side_valid": {
+            "right": 63,
+            "left": 33
+          },
+          "labels": 0,
+          "own_p95_step": 52.23051841493162
+        },
+        "roiWrist": {
+          "valid": 116,
+          "possible": 200,
+          "side_valid": {
+            "right": 70,
+            "left": 46
+          },
+          "labels": 0,
+          "own_p95_step": 62.82954884386238
+        },
+        "fullPalm": {
+          "valid": 96,
+          "possible": 200,
+          "side_valid": {
+            "right": 63,
+            "left": 33
+          },
+          "labels": 0,
+          "own_p95_step": 58.601547689801905
+        },
+        "roiPalm": {
+          "valid": 116,
+          "possible": 200,
+          "side_valid": {
+            "right": 70,
+            "left": 46
+          },
+          "labels": 0,
+          "own_p95_step": 64.47192781660902
+        }
+      }
+    },
+    "contrast": {
+      "frames": 100,
+      "elapsed_ms": 9895.666,
+      "source_size": [
+        1280,
+        720
+      ],
+      "timing_p50": {
+        "pose_ms": 29.199999999254942,
+        "full_hand_ms": 25.700000002980232,
+        "roi_hand_ms": 33.899999998509884,
+        "preprocess_ms": 169.70000000298023
+      },
+      "timing_p95": {
+        "pose_ms": 34.314999997243284,
+        "full_hand_ms": 34.50499999970198,
+        "roi_hand_ms": 48.75499999560415,
+        "preprocess_ms": 199.83000000417232
+      },
+      "pose_plus_preprocessing_p50_ms": 199.19999999552965,
+      "luma_window_medians": {
+        "raw_luma": 107.58421820746527,
+        "output_luma": 114.19405381944445,
+        "raw_p02": 25,
+        "raw_p98": 209,
+        "output_p02": 1,
+        "output_p98": 252,
+        "raw_dark_fraction": 0.00017523871527774999,
+        "output_dark_fraction": 0.10716959635416665,
+        "raw_bright_fraction": 0.00461371527777775,
+        "output_bright_fraction": 0.0625906032986111
+      },
+      "full_detection_counts": {
+        "0": 23,
+        "1": 63,
+        "2": 14
+      },
+      "roi_detection_counts": {
+        "0": 30,
+        "1": 52,
+        "2": 18
+      },
+      "full_candidates_total": 91,
+      "roi_candidates_total": 88,
+      "roi_calls": 200,
+      "methods": {
+        "poseWrist": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 132.4938078917576
+        },
+        "wristEuro": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 126.46743762587184
+        },
+        "wristKalman": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 131.00917930013162
+        },
+        "fullWrist": {
+          "valid": 91,
+          "possible": 200,
+          "side_valid": {
+            "right": 59,
+            "left": 32
+          },
+          "labels": 0,
+          "own_p95_step": 55.78147857207025
+        },
+        "roiWrist": {
+          "valid": 88,
+          "possible": 200,
+          "side_valid": {
+            "right": 48,
+            "left": 40
+          },
+          "labels": 0,
+          "own_p95_step": 47.23732109232546
+        },
+        "fullPalm": {
+          "valid": 91,
+          "possible": 200,
+          "side_valid": {
+            "right": 59,
+            "left": 32
+          },
+          "labels": 0,
+          "own_p95_step": 68.54961654237485
+        },
+        "roiPalm": {
+          "valid": 88,
+          "possible": 200,
+          "side_valid": {
+            "right": 48,
+            "left": 40
+          },
+          "labels": 0,
+          "own_p95_step": 34.69677191215417
+        }
+      }
+    },
+    "gammaContrast": {
+      "frames": 100,
+      "elapsed_ms": 9895.666,
+      "source_size": [
+        1280,
+        720
+      ],
+      "timing_p50": {
+        "pose_ms": 16.19999999552965,
+        "full_hand_ms": 19.899999998509884,
+        "roi_hand_ms": 28.25,
+        "preprocess_ms": 98.5
+      },
+      "timing_p95": {
+        "pose_ms": 17.309999997168777,
+        "full_hand_ms": 28,
+        "roi_hand_ms": 36.23499999567866,
+        "preprocess_ms": 107.03000000007451
+      },
+      "pose_plus_preprocessing_p50_ms": 114.80000000074506,
+      "luma_window_medians": {
+        "raw_luma": 107.58421820746527,
+        "output_luma": 128.84627766927082,
+        "raw_p02": 25,
+        "raw_p98": 209,
+        "output_p02": 3,
+        "output_p98": 253,
+        "raw_dark_fraction": 0.00017523871527774999,
+        "output_dark_fraction": 0.08057888454861106,
+        "raw_bright_fraction": 0.00461371527777775,
+        "output_bright_fraction": 0.0729763454861111
+      },
+      "full_detection_counts": {
+        "0": 26,
+        "1": 62,
+        "2": 12
+      },
+      "roi_detection_counts": {
+        "0": 27,
+        "1": 54,
+        "2": 19
+      },
+      "full_candidates_total": 86,
+      "roi_candidates_total": 92,
+      "roi_calls": 200,
+      "methods": {
+        "poseWrist": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 131.59680214727126
+        },
+        "wristEuro": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 125.38557186724087
+        },
+        "wristKalman": {
+          "valid": 200,
+          "possible": 200,
+          "side_valid": {
+            "left": 100,
+            "right": 100
+          },
+          "labels": 0,
+          "own_p95_step": 129.2613327546137
+        },
+        "fullWrist": {
+          "valid": 86,
+          "possible": 200,
+          "side_valid": {
+            "right": 58,
+            "left": 28
+          },
+          "labels": 0,
+          "own_p95_step": 54.59511403865652
+        },
+        "roiWrist": {
+          "valid": 92,
+          "possible": 200,
+          "side_valid": {
+            "right": 52,
+            "left": 40
+          },
+          "labels": 0,
+          "own_p95_step": 50.68180676080843
+        },
+        "fullPalm": {
+          "valid": 86,
+          "possible": 200,
+          "side_valid": {
+            "right": 58,
+            "left": 28
+          },
+          "labels": 0,
+          "own_p95_step": 65.23115466487015
+        },
+        "roiPalm": {
+          "valid": 92,
+          "possible": 200,
+          "side_valid": {
+            "right": 52,
+            "left": 40
+          },
+          "labels": 0,
+          "own_p95_step": 44.54311341165478
+        }
+      }
+    }
+  },
+  "common_steps_by_method": {
+    "poseWrist": {
+      "pairs": 198,
+      "p95_px": {
+        "contrast": 132.4938078917576,
+        "gamma": 135.72692626669956,
+        "gammaContrast": 131.59680214727126,
+        "raw": 130.34115724068545
+      },
+      "steps_gt60": {
+        "contrast": 47,
+        "gamma": 51,
+        "gammaContrast": 48,
+        "raw": 48
+      }
+    },
+    "wristEuro": {
+      "pairs": 198,
+      "p95_px": {
+        "contrast": 126.46743762587184,
+        "gamma": 120.46616028746269,
+        "gammaContrast": 125.38557186724087,
+        "raw": 120.99250169357897
+      },
+      "steps_gt60": {
+        "contrast": 45,
+        "gamma": 50,
+        "gammaContrast": 48,
+        "raw": 46
+      }
+    },
+    "wristKalman": {
+      "pairs": 198,
+      "p95_px": {
+        "contrast": 131.00917930013162,
+        "gamma": 125.63525696294138,
+        "gammaContrast": 129.2613327546137,
+        "raw": 128.73112587204798
+      },
+      "steps_gt60": {
+        "contrast": 50,
+        "gamma": 54,
+        "gammaContrast": 54,
+        "raw": 51
+      }
+    },
+    "fullWrist": {
+      "pairs": 46,
+      "p95_px": {
+        "contrast": 31.45035561649363,
+        "gamma": 35.67127084672861,
+        "gammaContrast": 44.168586561768855,
+        "raw": 35.438409453915284
+      },
+      "steps_gt60": {
+        "contrast": 1,
+        "gamma": 1,
+        "gammaContrast": 1,
+        "raw": 2
+      }
+    },
+    "roiWrist": {
+      "pairs": 53,
+      "p95_px": {
+        "contrast": 41.61729532492529,
+        "gamma": 30.932313417976165,
+        "gammaContrast": 47.59591007296123,
+        "raw": 35.12611165418591
+      },
+      "steps_gt60": {
+        "contrast": 1,
+        "gamma": 0,
+        "gammaContrast": 1,
+        "raw": 0
+      }
+    },
+    "fullPalm": {
+      "pairs": 46,
+      "p95_px": {
+        "contrast": 33.81785885758446,
+        "gamma": 35.250754240833196,
+        "gammaContrast": 35.47228035570478,
+        "raw": 35.959652227211954
+      },
+      "steps_gt60": {
+        "contrast": 2,
+        "gamma": 2,
+        "gammaContrast": 2,
+        "raw": 2
+      }
+    },
+    "roiPalm": {
+      "pairs": 53,
+      "p95_px": {
+        "contrast": 37.23723587200874,
+        "gamma": 36.743934051751864,
+        "gammaContrast": 45.748160342372856,
+        "raw": 36.98128991499204
+      },
+      "steps_gt60": {
+        "contrast": 2,
+        "gamma": 2,
+        "gammaContrast": 2,
+        "raw": 2
+      }
+    }
+  }
+}

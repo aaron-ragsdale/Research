@@ -130,3 +130,7 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### Live gamma pilot (2026-12-24)
 
 [Results](experiments/2026-12-24-gamma-game.md): developer reported improvement with gamma active; unlike earlier raw projectedEuro run, gamma pilot had 17.4 vs 29 pose FPS, 30 vs 60 render callbacks/s, 21.6 ms median window preprocessing p95 and 32.45% vs 96.51% mean reported two-hands fraction. Runs differ; no spatial or game-event reference. Retain subjective assessment and quantitative caveats, prioritize matched preprocessing study, then optimize overhead if beneficial. No default or SDK change.
+
+### Matched rapid-reaching illumination ablation (2026-12-24)
+
+[Results](experiments/2026-12-24-spatial-rapid-lighting.md): full hand availability raw/gamma/contrast/combined 94/96/91/86 of 200; ROI 113/116/88/92. Pose wrist 200/200 each, no reference labels. Global contrast increased near-dark/bright pixel fractions; gamma alone marginal coverage gains. Offline CPU preprocessing median 26.75/149.3/169.7/98.5 ms, raw diagnostic overhead; fixed run order, not production cost or live FPS. Do not default-enable enhancement; first repeat lower light with labels and optimize gamma on GPU or lower resolution if justified; do not use step magnitude as accuracy. No SDK changes.
