@@ -67,3 +67,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Slow reaching and anatomical rejection (2026-12-24)
 
 [Slow reaching pilot](experiments/2026-12-24-temporal-slow.md): hybrid rejected 14 left measurements, predicting 11 and withholding 3; no right rejection. On common valid steps left p95 was 42.34 px raw, 21.41 Euro, 25.60 Kalman, 21.44 hybrid. Maximum hybrid jump 42.71 px vs Euro 75.24 px; no independent reference. Keep settings unchanged for subsequent temporal tests. Future separate ablation: task-specific projected hand using wrist + forearm direction, calibrated extension and elbow/wrist geometry, compared with raw wrist/fingertip controls. Foreshortening and true hand articulation are limitations. No SDK changes.
+
+### Rapid reaching and filter overshoot risk (2026-12-24)
+
+[Rapid reaching pilot](experiments/2026-12-24-temporal-rapid.md): One Euro lowest median step for both sides; Kalman variants fewer >60 px steps, but both reported three invalid out-of-bounds left outputs; hybrid rejected six measurements in total and had larger maxima than ordinary Kalman on both sides. No independent accuracy or lag reference. Keep parameter values and policies unchanged; test reversals, edge and occlusion before selecting. Treat out-of-bounds/withheld outputs as availability failures; assess contact error separately. No SDK change.
