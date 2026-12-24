@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+
+% Neutral working format. Replace with the target venue's template after selection.
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\par\smallskip\noindent\textbf{Draft TODO:} #1\par\smallskip}
+\newcommand{\lab}{\textsc{CVModelLab}}
+\newcommand{\game}{\textsc{ReactionTimeCV}}
+\newcommand{\oss}{\textsc{OpenSportSense}}
+
+\title{Resource-Aware Computer Vision for Real-Time Athletic Interaction on Commodity Devices}
+\author{Aaron Ragsdale\\Northwestern University\\\small Working draft; author list to be confirmed}
+\date{December 24, 2026 \quad (working draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Browser-based athletic interaction offers a potential route to accessible, locally processed movement feedback without dedicated motion-capture infrastructure. However, real-time interaction requires more than fast model inference: camera frame delivery, scheduling, execution architecture, landmark stability, and uncertainty during occlusion all affect the responsiveness and reliability of the experience. This work investigates a resource-aware computer vision pipeline through a controlled browser testbed and a live motion-interaction application. In preliminary single-device experiments, a GPU-delegated worker achieved a median pose inference time of 11.25~ms during a short replay, compared with 34.9~ms for CPU execution on the main thread. In three 30-second gameplay trials using a GPU worker, the application maintained approximately 29 pose results and 60 animation callbacks per second. A paired hand-anchor trace nevertheless revealed large position discontinuities and inconsistent edge behavior despite high landmark coverage. These observations motivate a controlled evaluation of causal temporal filtering, anatomical validation, and uncertainty-aware inference scheduling. This draft reports exploratory evidence and outlines planned cross-device and ground-truth validation; it does not yet establish generalizable accuracy, energy savings, or learning outcomes.
+\end{abstract}
+
+\noindent\textbf{Keywords:} browser-based computer vision; resource-aware inference; pose estimation; temporal tracking; athletic interaction; edge computing; embodied learning
+
+\section{Introduction}
+Movement is a rich source of information for understanding and improving athletic performance. It can also provide a context for investigation in science, technology, engineering, and mathematics educational environments. A browser-based system that processes motion locally has the potential to make interactive movement feedback available on equipment already present in homes, schools, and recreational spaces. Our goal is to investigate the technical conditions under which such a system remains practical on heterogeneous consumer devices.
+
+A central challenge is the trade-off between responsiveness and reliability. A system may have sufficiently fast average model inference while still exhibiting irregular camera delivery, main-thread contention, dropped frames, unstable position estimates, or incorrect interaction events. Conversely, temporal smoothing or reduced inference frequency may lower apparent jitter or computational work while adding delay, missing fast movements, or reducing the availability of valid estimates. These trade-offs motivate an evaluation of the complete interactive pipeline rather than optimizing an isolated model metric.
+
+This project is situated within \oss{}, an effort to develop open, locally operated tools for athletic performance exploration and movement-based learning. We use \lab{} as a controlled experimental environment and \game{} as a reference application in which participants reach toward interactive targets. The eventual goal is a reusable, device-aware perception layer that can be integrated into educational and athletic applications. The present manuscript focuses on systems behavior; a separate study will be needed to investigate learning, access, and pedagogical outcomes.
+
+\subsection{Research questions}
+\begin{enumerate}
+  \item \textbf{RQ1: Execution.} How do inference runtime, hardware delegate, and main-thread versus worker execution affect latency, effective inference rate, and responsiveness in browser-based athletic interaction?
+  \item \textbf{RQ2: Scheduling.} Under what motion and visibility conditions can adaptive or reduced-frequency inference decrease computational work while preserving useful tracking coverage and temporal fidelity?
+  \item \textbf{RQ3: Tracking.} How do causal temporal filters and anatomical or uncertainty-aware validation affect landmark stability, accuracy, tracking continuity, and delay during rapid movement and occlusion?
+  \item \textbf{RQ4: Interaction and deployment.} How do the resulting trade-offs translate to verified interaction events and sustained performance across different consumer devices?
+\end{enumerate}
+
+\subsection{Intended contributions}
+The intended contributions are (1) a reproducible, browser-based benchmark for evaluating pose execution, scheduling, and tracking; (2) a resource-aware perception architecture designed to separate observed measurements, predictions, and scoring decisions; and (3) a comparative evaluation of the resulting accuracy, latency, coverage, and resource trade-offs in controlled recordings and live athletic interaction. The first contribution is currently under development; the latter two require further experimentation.
+
+\section{Related work}
+\todo{Develop this section using verified primary literature. Organize it around efficient on-device and browser inference (including MediaPipe and LiteRT), pose estimation under occlusion, adaptive video inference and resource scheduling, causal temporal filters and anatomical tracking, and movement-based interactive and learning systems. Connect each strand to the research questions; avoid treating the project documentation as a substitute for scholarly literature.}
+
+\section{System design}
+\subsection{Experimental and application layers}
+\lab{} provides instrumented camera capture, model replay, inference scheduling experiments, execution architecture benchmarks, and browser hardware profiling. \game{} provides an interactive environment for evaluating the behavior of a perception system under live motion and concurrent application work. The implementation artifacts for replay, scheduling, and execution are versioned separately from this manuscript \cite{cvreplay,cvscheduling,cvexecution}. The live game integration and hand-anchor comparison are also versioned \cite{reactionworker,reactionanchor}.
+
+The proposed architecture has the following stages:
+\begin{enumerate}
+    \item Capture camera frames with browser timestamps and actual stream metadata.
+    \item Select an inference model, hardware delegate, worker arrangement, and frame admission policy appropriate to the device.
+    \item Produce pose observations and retain their timestamps and validity information.
+    \item Estimate temporal state, detect inconsistent observations, and return either a measured, predicted, or unavailable position.
+    \item Present responsive visual feedback and evaluate interaction events separately, with explicit safeguards against scoring unverified predictions.
+\end{enumerate}
+The current live implementation uses a dedicated worker with an explicit \texttt{OffscreenCanvas} for the requested GPU delegate, processes one image at a time, and avoids building a queue of stale frames. A main-thread alternative is retained for comparison and fallback. The worker arrangement separates synchronous inference calls from the main animation and interaction loop, but it does not establish that every operation is executed on the GPU.
+
+\subsection{Resource-aware formulation}
+Let an observation at time \(t\) be \(z_t\), the estimated state be \(x_t\), and the admission decision for inference be \(a_t \in \{0,1\}\). A causal tracker estimates
+\[
+  \hat{x}_t = F(\hat{x}_{t-1},z_t,a_t,\Delta t),
+\]
+where a skipped or invalid observation is explicitly represented as missing rather than silently treated as zero. A future resource-aware policy will consider uncertainty, motion, estimated model cost, device capabilities, and a latency budget. It should balance position error, estimate age, invalid-output rate, incorrect interaction events, and computational work. The appropriate weights and constraints are empirical research questions; no optimal policy is assumed in the current implementation.
+
+\section{Methods}
+\subsection{Pilot scope and reproducibility}
+The initial experiments were exploratory developer tests on a single device. They used camera streams, retained recordings, and live gameplay, with the exact configuration varying by experiment. Hardware model, browser version, environmental conditions, and independent reference labels were not consistently documented at this stage. These limitations preclude population-level conclusions. The repository maintains a dated experiment notebook, source inventory with checksums, aggregate results, reproducible analysis script, and implementation commit references. The original raw CSV exports are retained privately; no raw landmark coordinates or human-subject recordings are released in this manuscript repository.
+
+\subsection{Camera and model replay}
+Six distinct 10-second camera tests were conducted without pose inference. The observed camera callback rate, frame interval distribution, delivered resolution, and mean image luma were collected. Subsequently, two retained clips (A and B) of 120 frames each at \(640 \times 360\) were processed using MediaPipe Tasks 0.10.21, CPU execution, and VIDEO mode. The same retained frames were used for Lite and Full within each clip. Wrist observations passed a visibility threshold of 0.55 and coordinate validity checks; missing estimates were retained as missing. Initial inference calls were excluded from summary model timing.
+
+\subsection{Inference scheduling}
+Seven scheduling conditions were evaluated using retained frames: full rate, 15~Hz hold, 15~Hz prediction, 15~Hz patch tracking, 15~Hz hybrid, 10~Hz hybrid, and an adaptive policy requesting 7.5, 15, or 30~Hz depending on motion and uncertainty. Model state was initialized separately for each condition. Computational work was summed once per retained frame, including applicable tracking and model calls. Disagreement was computed only for jointly valid points against the same-model full-rate estimate. This is a pseudo-reference, not ground truth.
+
+\subsection{Execution architecture}
+A four-second paced replay compared four configurations (main CPU, main GPU, worker CPU, worker GPU) using the same retained 120-frame recording, Pose Lite, and the same MediaPipe Tasks 0.10.36-rc.20260613 bundle. Each model instance received three warm-up calls excluded from the replay metrics. Each mode admitted at most one request in flight and selected the latest frame available when ready. Model-call latency, completed inference rate, source availability-to-result age, and main-thread animation callback rate were measured. The worker used a dedicated canvas, while the main-thread mode used a detached canvas. A GPU delegate was requested but hardware utilization was not independently traced.
+
+\subsection{Live interaction and paired anchors}
+Three approximately 30-second Classic gameplay rounds used Pose Lite, a GPU worker, and \(640 \times 360\) camera delivery. The original game anchor averages usable index, pinky, and thumb landmarks, with a wrist fallback; the experimental alternative uses the wrist alone. Game scoring for the experimental anchor was excluded from the original personal-record system. During one gameplay trace, both proxies were calculated from identical pose estimates. Consecutive displacement was calculated only when both estimates were valid and the intervening interval was no more than 100~ms. The edge subset includes points for which either anchor fell within 10\% of an image boundary.
+
+\subsection{Measurement definitions}
+We distinguish model-call latency from the time between frame availability and result delivery. Effective inference rate is the count of completed results per elapsed second. Animation callback rate is a browser responsiveness measure, not physical display frame rate. Coverage is the proportion of eligible observations for which a valid output is available. For a stationary segment, spatial spread around a representative center \(\bar{p}\) is
+\[
+   \mathrm{RMS}_{\mathrm{spread}} =
+   \sqrt{\frac{1}{N}\sum_{t=1}^{N}\|p_t-\bar{p}\|^2}.
+\]
+For a held-out independently annotated reference \(p_t^\star\), position error would instead use \(\|p_t-p_t^\star\|\). Frame-to-frame displacement \(\|p_t-p_{t-1}\|\) includes real movement as well as estimation variation and therefore is not independently a measure of jitter. We use paired valid sample counts alongside all conditional error metrics. In the pilot, tail values use nearest-rank percentiles. Live timing summaries aggregate approximately one-second reporting windows rather than treating windows' percentiles as pooled raw-sample percentiles.
+
+\section{Preliminary results}
+\subsection{Camera delivery and model trade-offs}
+All six distinct camera runs observed approximately 30 frames per second. Both 1080p requests delivered 720p. The 95th-percentile observed callback interval varied from 40.1 to 50.3~ms. Brighter image conditions coincided with shorter tail intervals in some 720p observations, but the experiment did not independently control lighting or competing work.
+
+Table~\ref{tab:replay} summarizes the controlled replay. Lite was faster than Full in both clips. Coverage, however, varied markedly between clips. The two manual wrist annotations per clip are insufficient for independent accuracy measurement, and their coordinate alignment requires verification.
+
+\begin{table}[htbp]
+\centering
+\caption{Offline CPU pose replay. Median and 95th-percentile inference latency exclude the first call; each model processed 120 retained frames per clip. Coverage is per wrist observation.}
+\label{tab:replay}
+\begin{tabular}{llrrr}
+\toprule
+Clip & Model & Median (ms) & p95 (ms) & Coverage (\%)\\
+\midrule
+A & Lite & 30.1 & 35.2 & 27.9\\
+A & Full & 40.4 & 46.3 & 29.2\\
+B & Lite & 30.2 & 34.9 & 100.0\\
+B & Full & 41.6 & 48.7 & 100.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scheduling trade-offs}
+The clip B Lite scheduling conditions are summarized in Table~\ref{tab:schedule}. The adaptive condition used 39.2\% fewer model calls than full rate, but this does not establish lower energy use or proportional wall-clock savings. The full-rate execution exhibited a pronounced slowdown late in the sequence, and order/thermal effects were not controlled. Simple 15~Hz hold achieved lower paired disagreement than prediction or the 15~Hz hybrid on this recording. Patch tracking's low conditional disagreement is accompanied by substantially reduced coverage. On clip A, adaptive scheduling activated 110 calls and incurred more work than full rate because low visibility elicited retries.
+
+\begin{table}[htbp]
+\centering
+\caption{Scheduling pilot, clip B Lite. Work sums per-frame processing; RMS disagreement uses jointly valid points compared to the full-rate pseudo-reference.}
+\label{tab:schedule}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Calls & Work (ms) & Coverage (\%) & RMS (px)\\
+\midrule
+Full rate & 120 & 7708.5 & 100.0 & 0.00\\
+Hold 15 Hz & 60 & 3267.8 & 100.0 & 26.96\\
+Predict 15 Hz & 60 & 2141.3 & 100.0 & 35.24\\
+Patch 15 Hz & 60 & 2241.8 & 69.58 & 18.10\\
+Hybrid 15 Hz & 60 & 2232.4 & 100.0 & 35.10\\
+Hybrid 10 Hz & 40 & 1707.6 & 100.0 & 37.15\\
+Adaptive & 73 & 2667.4 & 100.0 & 26.14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{GPU delegation and thread separation}
+The execution architecture pilot is summarized in Table~\ref{tab:execution}. The worker GPU condition had a 3.10-fold shorter median model-call time than main-thread CPU in this single four-second trial. Both GPU configurations submitted all retained frames, and both achieved approximately 60 animation callbacks per second. Worker CPU reduced main-thread contention but processed fewer frames than main CPU. These observations motivate testing worker GPU as a candidate for interactive deployment; they do not establish that worker GPU is inherently faster than main GPU.
+
+\begin{table}[htbp]
+\centering
+\caption{Paced replay on a single device. Inference model calls and animation callback rates use separate measurements; the latter is not physical display FPS.}
+\label{tab:execution}
+\begin{tabular}{lrrrrr}
+\toprule
+Config. & Median (ms) & p95 (ms) & Results & Inference Hz & Render Hz\\
+\midrule
+Main CPU & 34.90 & 40.8 & 113/120 & 28.26 & 25.81\\
+Main GPU & 11.50 & 13.7 & 120/120 & 30.02 & 60.00\\
+Worker CPU & 42.05 & 45.4 & 80/120 & 20.01 & 60.01\\
+Worker GPU & 11.25 & 12.5 & 120/120 & 30.02 & 60.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Live movement interaction}
+During three approximately 30-second rounds, the GPU-worker implementation maintained near 30 pose results and 60 animation callbacks per second (Table~\ref{tab:live}). Zero animation callback gaps exceeding 50~ms were observed during these gameplay windows, although initial model warmup and startup exhibited longer inference calls. Model calls were typically slower in gameplay than in the isolated replay, reinforcing the need for application-level benchmarking. The rounds used different movements and do not constitute a randomized comparison between anchors.
+
+\begin{table}[htbp]
+\centering
+\caption{Live Classic gameplay, Pose Lite, GPU worker. Latency is the median of approximately one-second window medians. Accepted frames are divided by observed camera frames.}
+\label{tab:live}
+\begin{tabular}{llrrrr}
+\toprule
+Trial & Anchor & Accepted & Inference Hz & Render Hz & Median (ms)\\
+\midrule
+1 & Fingertip & 882/909 & 29.12 & 60.00 & 27.60\\
+2 & Wrist & 872/907 & 28.82 & 59.94 & 26.83\\
+3 & Wrist & 889/907 & 29.39 & 60.01 & 21.78\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Landmark stability and occlusion}
+The paired hand-anchor trace contained 2,910 hand observations, including 1,770 during gameplay and 1,749 paired consecutive steps. The wrist anchor had a lower median frame-to-frame displacement (4.18 vs. 4.86~px) and fewer steps exceeding 60~px (9 vs. 16) than the original fingertip proxy. Near the boundaries, however, its 95th-percentile displacement was larger (28.80 vs. 27.60~px). The two proxies represent different physical locations; these numbers therefore do not establish which is more accurate (Table~\ref{tab:anchors}).
+
+\begin{table}[htbp]
+\centering
+\caption{Paired consecutive anchor displacement during gameplay in 960 by 540 game coordinates. Displacement includes actual movement; it is not a ground-truth jitter metric.}
+\label{tab:anchors}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Median (px)} & \multicolumn{2}{c}{p95 (px)} & \multicolumn{2}{c}{Steps \(>60\) px}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Subset & Pairs & Wrist & Original & Wrist & Original & Wrist & Original\\
+\midrule
+All gameplay & 1749 & 4.18 & 4.86 & 27.19 & 28.76 & 9 & 16\\
+Near edge & 420 & 5.58 & 5.85 & 28.80 & 27.60 & 3 & 4\\
+Non-edge & 1329 & 3.70 & 4.53 & 26.11 & 29.17 & 6 & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+In one observation during gameplay, the left wrist estimate shifted 168.25~px and the fingertip proxy shifted 216.65~px in approximately 33~ms even though all three fingertip landmarks passed usability checks. The developer also reported jitter during hand rotation, near image edges, and when arms crossed the face. Without synchronized ground truth we cannot distinguish actual movement from landmark estimation failure or establish the cause of the jumps. These observations motivate investigating temporal continuity, anatomical plausibility, occlusion handling, and interaction-event validation rather than treating detection coverage or inference rate alone as successful tracking.
+
+\section{Planned evaluation}
+\todo{The experiments in this section are planned and must not be described as completed in the final abstract or results. Freeze the protocol and primary endpoints before confirmatory data collection.}
+
+\subsection{Temporal tracking comparison}
+We will record guided, task-labeled sequences of stationary positions, hand rotations, slow and fast reaches, sudden changes in direction, camera-edge motion, arm crossing, and reentry following occlusion. All causal temporal methods will receive identical raw pose observations and timestamps. The proposed configurations are raw wrist (control), One Euro filtering, constant-velocity Kalman filtering, and Kalman-based tracking with anatomical and uncertainty-aware gating. The original fingertip proxy remains an additional anchor control. Parameters should be selected on development clips and frozen for evaluation on held-out recordings.
+
+Visible wrist locations will be independently annotated on a stratified sample of frames. Occluded points will be marked as unobservable rather than assigned fictional ground truth. Outcomes will include position error, stationary spread, delay, overshoot, coverage, reacquisition time, identity consistency, and computational work. Repeated recordings and devices, rather than correlated video frames, will be treated as the independent units of replication where appropriate.
+
+\subsection{Resource and device evaluation}
+Repeat and counterbalance execution comparisons on heterogeneous consumer devices; record model, browser, operating system, GPU capability, available CPU threads and memory estimates, camera delivery, power state, and test duration. Compare sustained throughput, result age, missed deadlines, rendering gaps, and output equivalence under matched inputs. Energy or physical motion-to-display latency require separate instrumentation; call counts and render callbacks are not substitutes for these measurements.
+
+\subsection{Interaction-level verification}
+The strongest candidate configurations will be compared in the live game using independently coded target contacts, false positives, false negatives, and reaction-time measurement error. In particular, predicted-only positions must not independently score hits until their validity has been established. The validated perception pipeline can then inform the \oss{} SDK. Pedagogical usefulness and learning outcomes will be investigated in a separate, appropriately designed study.
+
+\section{Discussion}
+The pilot suggests that execution configuration can materially affect interactive responsiveness, while maintaining high effective frame rates is not sufficient to guarantee reliable landmark estimates. The initial decision to use GPU-worker inference was informed by a matched replay benchmark and tested in the reference game. Nonetheless, the observed spatial discontinuities motivate a second, complementary line of investigation into temporal and anatomical consistency.
+
+The scheduling observations also challenge an assumption that fewer detections plus temporal prediction will necessarily be preferable to simple holding or full-rate inference. Resource-aware design must account for distinct failure modes, including absent subjects, ambiguous observations, stale estimates, and budget overruns. A policy that requests additional detections when no valid subject is visible can increase work without producing useful output. Conditional disagreement metrics must be interpreted together with coverage, particularly when a policy returns no output for difficult observations.
+
+A potential benefit of robust local inference is to broaden the settings in which athletic interaction and movement-based learning tools can operate. This is a design motivation rather than a demonstrated accessibility or educational effect.
+
+\section{Limitations}
+The experiments are preliminary, involve one device, and include a small non-randomized set of recordings and gameplay trials. Device hardware, browser version, thermal state, lighting, and concurrent workload were not controlled consistently. The isolated replay and live game used different processing paths and workload characteristics. GPU usage has not been independently verified, and no energy or physical display-latency measurements are available. The current full-rate reference is another model estimate rather than independent ground truth; limited wrist annotations require verification. Large position changes could be real movements, landmark estimation errors, or proxy changes. In particular, the current pilot does not support claims of accuracy improvements, occlusion recovery superiority, cross-device generalization, or learning gains. These are targets for future experiments, not conclusions.
+
+\section{Conclusion}
+This working draft establishes an initial research framework for resource-aware browser-based pose interaction. Preliminary replay and gameplay measurements indicate that GPU-delegated execution and thread separation warrant continued evaluation, while the anchor trace reveals tracking challenges that cannot be resolved by throughput metrics alone. The next step is to evaluate temporal and uncertainty-aware tracking against independent references, quantify the resource and latency trade-offs, and verify interaction-level behavior across devices before deriving SDK defaults.
+
+\section*{Data and code availability}
+The public \href{https://github.com/aaron-ragsdale/Research/tree/main/resource-aware-pose-estimation}{research workspace} contains aggregate pilot results, dated methods and findings, analysis code, experiment registry, and a prospective evaluation protocol. CVModelLab and ReactionTimeCV are versioned implementation artifacts. Original CSV data are retained privately and are not automatically released. Any future data release will follow applicable institutional, participant, collaborator, and venue requirements.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
