@@ -59,3 +59,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### First matched stationary capture (2026-12-24)
 
 [Stationary pilot](experiments/2026-12-24-temporal-stationary.md): One Euro reduced p95 frame-to-frame step magnitude 66.8% versus raw, but overall within-side RMS spread only 7.6%; Kalman and Hybrid produced identical outputs because no gating/prediction was triggered. No independent reference or filter settings JSON supplied. Retain all methods; prioritize rapid movement and occlusion before model selection. No SDK changes.
+
+### Wrist rotation asymmetry (2026-12-24)
+
+[Rotation pilot](experiments/2026-12-24-temporal-rotation.md): left raw p95 step magnitude 32.66 px vs right 12.44 px (2.63×), with 100% accepted observations on each side. One Euro reduced step magnitude but one manually labeled frame does not establish accuracy. Hybrid gate never triggered. Repeat matched isolated left/right rotations and camera positioning, compare model variants and collect independent sparse labels with JSON. Do not treat accepted landmarks as necessarily accurate or tune thresholds from this one exploratory clip. No SDK change.

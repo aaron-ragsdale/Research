@@ -18,6 +18,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-01 | TBD | Device profiling and sustained execution | Hardware profile, model/backend repeats with reversed/randomized order | Planned |
 | NEXT-02 | 2026-12-24 onward | Temporal tracking ablation | Raw/wrist, One Euro, Kalman and anatomically gated Kalman | In progress |
 | NEXT-02-A | 2026-12-24 | [Stationary first recording](2026-12-24-temporal-stationary.md) | 300 frames, 4 matched policies | Exploratory measured |
+| NEXT-02-B | 2026-12-24 | [Wrist rotation recording](2026-12-24-temporal-rotation.md) | 299 frames, 4 matched policies, side-specific comparison | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
 
@@ -36,6 +37,8 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | PILOT-05B | reach-performance-2026-12-24T18-25-40-198Z.csv | ReactionTimeCV 77cc6df anchor comparison |
 | PILOT-05C | reach-performance-2026-12-24T18-34-57-437Z.csv | Same anchor comparison |
 | PILOT-06 | reach-anchor-trace-2026-12-24T18-36-11-926Z.csv | Same anchor comparison; exact synchronization with other CSVs beyond observed gameplay scope not assumed |
+| NEXT-02-A | temporal-stationary-2026-12-24T19-16-00.013Z.csv | CVModelLab temporal prototype; exact parameter/configuration JSON absent |
+| NEXT-02-B | temporal-rotation-2026-12-24T19-20-05.399Z (1).csv | Same temporal benchmark; exact parameter/configuration JSON absent |
 
 Other implemented tools without validated pilot data: CVModelLab LiteRT runtime benchmark (4d81c8e); CVTrainingStudio export workflow (09f9ffc); CVModelLab hardware profile and sustained replay (e9e4d79). These remain pending experiments, not reported performance claims.
 
@@ -48,4 +51,4 @@ Other implemented tools without validated pilot data: CVModelLab LiteRT runtime 
 5. Update the manuscript outline only when findings justify it; do not retroactively characterize exploratory tuning as confirmatory.
 6. Release only appropriate aggregate data and approved artifacts publicly.
 
-2026-12-24: [Temporal tracking prototype](https://github.com/aaron-ragsdale/CVModelLab/commit/0c50e8cea026a54c665a0b3f8a520a1cfe83d70b) implemented. Five synthetic algorithm tests and JavaScript syntax checks passed. No live webcam or held-out results have been collected yet. LiteRT runtime experiments remain a separate planned comparison; no measured model-conversion/runtime results added.
+2026-12-24: [Temporal tracking prototype](https://github.com/aaron-ragsdale/CVModelLab/commit/0c50e8cea026a54c665a0b3f8a520a1cfe83d70b) implemented. Five synthetic algorithm tests and JavaScript syntax checks passed. At implementation time no live webcam or held-out results had been collected; subsequent exploratory live runs are listed above. LiteRT runtime experiments remain a separate planned comparison; no measured model-conversion/runtime results added.
