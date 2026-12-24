@@ -1,0 +1,47 @@
+# Research decision log
+
+Living log of technical decisions, evidence, limitations and criteria for revisiting them. Add a new dated entry rather than silently rewriting earlier reasoning when evidence changes.
+
+## 2026-12-24 | Establish a device baseline before optimizing models
+
+- **Observation:** 1080p camera requests delivered 720p. Browser frame callbacks had nontrivial tail intervals even without model inference. Brighter observations had shorter p95 intervals in these six runs, but this is not a causal lighting experiment.
+- **Decision:** record actual resolution, frame delivery and image luma before comparing models. Keep requested settings distinct from delivered ones.
+- **Revisit:** controlled lighting, camera/device and browser comparisons; record hardware metadata.
+
+## 2026-12-24 | Select Lite as the initial fast model, not the universal winner
+
+- **Observation:** on matching visible clip B, Lite took ~30.2 ms median on CPU, Full ~41.6 ms, both had full accepted wrist coverage. Their landmark locations and still spreads differed. Poorly framed clip A had low coverage for both.
+- **Decision:** use Lite for initial live performance experiments, retain Full as an accuracy/coverage candidate.
+- **Revisit:** independent manual labels on held-out varied clips; quantization, models and runtimes only after matched preprocessing and output validation.
+
+## 2026-12-24 | Evaluate scheduling independently of model choice
+
+- **Observation:** half-rate hold is a strong simple baseline; prediction/hybrid did not reliably reduce disagreement with a full-rate approximate reference. On clip B Lite, adaptive reduced calls from 120 to 73; on A, poor coverage elicited 110 calls and extra work. Baseline timing slowed dramatically late in B.
+- **Decision:** keep adaptive scheduling experimental; distinguish no person/occlusion from uncertainty, use backoff and latency budgets, compare hold, prediction and patch tracking at identical source timestamps. Do not infer energy savings from call count.
+- **Revisit:** randomized/reversed repeats, independent reference, sustained workload and multiple devices.
+
+## 2026-12-24 | Separate execution architecture from tracking policy
+
+- **Observation:** single four-second paced replay yielded 11.25 ms median model calls for Worker/GPU vs 34.9 ms for Main/CPU; both GPU modes submitted all 120 frames. Worker/CPU preserved render callback responsiveness but had fewer model calls. GPU-only execution was not independently verified.
+- **Decision:** integrate the benchmarked classic MediaPipe worker and explicit OffscreenCanvas into ReactionTimeCV; retain main/CPU comparisons. One request in flight, latest frame, no queue; display fallback status. No automatic SDK policy yet.
+- **Revisit:** repeat under sustained live game load and on different devices, record hardware profile, check capability failures, rendering latency and actual GPU utilization where possible.
+
+## 2026-12-24 | Cursor stability is not the same as computational efficiency
+
+- **Observation:** three live rounds maintained ~60 callbacks/s and ~29 inference results/s, yet the developer reported jitter at camera edges, hand rotations and arms crossing face.
+- **Decision:** instrument both hand proxies on identical observations. A better inference FPS alone cannot resolve landmark association or occlusion.
+- **Revisit:** synchronized controlled recordings with task labels and independent annotations.
+
+## 2026-12-24 | Wrist anchor is an experimental control, not yet the final contact model
+
+- **Observation:** paired gameplay median consecutive displacement 4.18 px wrist vs 4.86 px original fingertip proxy; >60 px steps 9 vs 16. Near-edge p95 was not better (28.80 vs 27.60 px). One 168 px wrist step coincided with a 217 px jump in the original proxy even though fingertip usability checks passed. These are observations, not proof of tracking error without ground truth.
+- **Decision:** preserve raw wrist and original proxy as separate comparison conditions; wrist experiments don't modify baseline personal records. Investigate One Euro, Kalman and anatomically constrained tracking using identical causal streams. Predicted points may assist visualization but should not independently earn points until validated.
+- **Revisit:** include measured lag, contact correctness, missing/occluded coverage and reacquisition, not merely smoothness. Keep algorithms out of SDK until validated live.
+
+## Open questions
+
+- Can a confidence-aware scheduler distinguish absent vs uncertain landmarks while maintaining real-time deadlines?
+- How much can anatomical constraints (shoulder/elbow/wrist relationships) help during occlusion without biasing athletic movements?
+- What uncertainty and recovery behavior prevent spurious interaction events at high speed?
+- How does device-dependent resource use and sustained latency change with model, execution backend, camera size and concurrent game work?
+- What is the impact of local, accessible motion interaction on learning and formative assessment? This needs an independent learning-sciences study, not inference from system metrics.

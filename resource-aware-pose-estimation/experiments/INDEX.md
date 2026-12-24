@@ -1,0 +1,48 @@
+# Experiment registry
+
+Append every completed or failed experiment with a stable ID, date, data provenance, code/version and interpretation. The [2026-12-24 notebook](2026-12-24-pilot.md) contains the detailed findings; [summary JSON](../results/pilot-summary.json) contains source hashes and aggregate metrics. All pilot runs are exploratory.
+
+| ID | Date | Experiment | Evidence / scope | Status |
+|---|---|---|---|---|
+| PILOT-01 | 2026-12-24 | Camera baseline | Six distinct runs, two overlapping raw exports | Measured |
+| PILOT-02A | 2026-12-24 | CPU model replay, clip A | 120 frames/model, Lite/Full, weak wrist coverage | Measured |
+| PILOT-02B | 2026-12-24 | CPU model replay, clip B | 120 frames/model, Lite/Full, strong wrist coverage | Measured |
+| PILOT-03A | 2026-12-24 | Scheduling, clip A Lite | Seven policies | Measured |
+| PILOT-03B | 2026-12-24 | Scheduling, clip B Lite | Seven policies | Measured |
+| PILOT-03C | 2026-12-24 | Scheduling, clip B Full | Seven policies | Measured |
+| PILOT-04 | 2026-12-24 | Execution architecture | Four CPU/GPU × main/worker configurations | Measured |
+| PILOT-05A | 2026-12-24 | Live gameplay, original anchor | 30-second round | Measured |
+| PILOT-05B | 2026-12-24 | Live gameplay, wrist | 30-second round | Measured |
+| PILOT-05C | 2026-12-24 | Live gameplay, wrist repeat | 30-second round | Measured |
+| PILOT-06 | 2026-12-24 | Paired hand-anchor trace | 2,910 hand observations; 1,749 paired gameplay steps | Measured |
+| NEXT-01 | TBD | Device profiling and sustained execution | Hardware profile, model/backend repeats with reversed/randomized order | Planned |
+| NEXT-02 | TBD | Temporal tracking ablation | Raw/wrist, One Euro, Kalman and anatomically gated Kalman | Planned |
+| NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
+| NEXT-04 | TBD | Cross-device study | Devices and browsers, constrained resources | Planned |
+
+## Source-to-experiment mapping
+
+| ID | Private source filename | Implementation provenance |
+|---|---|---|
+| PILOT-01 | camera-baselines (2).csv; camera-baselines (3).csv | CVModelLab camera lab; exact initial commit not recorded |
+| PILOT-02A | tracking-replay.csv | CVModelLab replay/MediaPipe 0.10.21; corrected asset URL in 5ae570a |
+| PILOT-02B | tracking-replay (1).csv | Same replay |
+| PILOT-03A | inference-scheduling-lite.csv | CVModelLab 8ec59d7 scheduling |
+| PILOT-03B | inference-scheduling-lite (1).csv | Same scheduling |
+| PILOT-03C | inference-scheduling-full.csv | Same scheduling |
+| PILOT-04 | execution-benchmark.csv | CVModelLab 20c9382 execution; MediaPipe 0.10.36-rc.20260613 |
+| PILOT-05A | reach-performance-2026-12-24T18-19-28-276Z.csv | ReactionTimeCV 108878d GPU worker |
+| PILOT-05B | reach-performance-2026-12-24T18-25-40-198Z.csv | ReactionTimeCV 77cc6df anchor comparison |
+| PILOT-05C | reach-performance-2026-12-24T18-34-57-437Z.csv | Same anchor comparison |
+| PILOT-06 | reach-anchor-trace-2026-12-24T18-36-11-926Z.csv | Same anchor comparison; exact synchronization with other CSVs beyond observed gameplay scope not assumed |
+
+Other implemented tools without validated pilot data: CVModelLab LiteRT runtime benchmark (4d81c8e); CVTrainingStudio export workflow (09f9ffc); CVModelLab hardware profile and sustained replay (e9e4d79). These remain pending experiments, not reported performance claims.
+
+## Update procedure
+
+1. Save the original export as an immutable, private checkpoint. Retain the basename and SHA-256 in the inventory for reproducibility; never overwrite previous source bytes.
+2. Add a dated entry to the experiment notebook. Record failed or unsupported configurations. Include actual device/model/browser, code version, settings, source clip/phase, repetitions and metric definitions.
+3. Add verified aggregate output and update the analysis script if new metrics are calculated. Keep actual observations distinct from hypothesized causes.
+4. Record decisions and what will falsify or revisit them in [decision log](../DECISIONS.md).
+5. Update the manuscript outline only when findings justify it; do not retroactively characterize exploratory tuning as confirmatory.
+6. Release only appropriate aggregate data and approved artifacts publicly.

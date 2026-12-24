@@ -18,6 +18,8 @@ A related learning-sciences question is how accessible, reliable motion sensing 
 
 ## Research artifacts
 
+- [Experiment registry](experiments/INDEX.md)
+- [Research decision log](DECISIONS.md)
 - [Pilot experiment notebook (2026-12-24)](experiments/2026-12-24-pilot.md)
 - [Machine-readable results](results/pilot-summary.json)
 - [Reproducible analysis script](analysis/summarize_pilot.py)
