@@ -63,3 +63,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Wrist rotation asymmetry (2026-12-24)
 
 [Rotation pilot](experiments/2026-12-24-temporal-rotation.md): left raw p95 step magnitude 32.66 px vs right 12.44 px (2.63×), with 100% accepted observations on each side. One Euro reduced step magnitude but one manually labeled frame does not establish accuracy. Hybrid gate never triggered. Repeat matched isolated left/right rotations and camera positioning, compare model variants and collect independent sparse labels with JSON. Do not treat accepted landmarks as necessarily accurate or tune thresholds from this one exploratory clip. No SDK change.
+
+### Slow reaching and anatomical rejection (2026-12-24)
+
+[Slow reaching pilot](experiments/2026-12-24-temporal-slow.md): hybrid rejected 14 left measurements, predicting 11 and withholding 3; no right rejection. On common valid steps left p95 was 42.34 px raw, 21.41 Euro, 25.60 Kalman, 21.44 hybrid. Maximum hybrid jump 42.71 px vs Euro 75.24 px; no independent reference. Keep settings unchanged for subsequent temporal tests. Future separate ablation: task-specific projected hand using wrist + forearm direction, calibrated extension and elbow/wrist geometry, compared with raw wrist/fingertip controls. Foreshortening and true hand articulation are limitations. No SDK changes.
