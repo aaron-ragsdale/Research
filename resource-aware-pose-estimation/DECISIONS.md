@@ -105,3 +105,8 @@ Implemented [prospective hand-anchor protocol](protocols/virtual-hand-anchors.md
 ### Repeat anchor runtime and proposed spatial refinement (2026-12-24)
 
 [NEXT-02-J2](experiments/2026-12-24-anchor-runtime-repeats.md): 3 Classic live rounds, 89 active windows. All modes 29–29.5 pose FPS and 60 render FPS, median window inference 27.375–27.60 ms. Mean reported both-hands fraction wristEuro 99.78%, projected 97.78%, projectedEuro 96.51%; not accuracy or matched clips. Next prioritize mapping validation, independent wrist/palm annotations, direct hand model and pose-guided hand-region refinement at matched compute budgets, with occlusion/identity and hit metrics. No SDK change.
+
+
+### Matched hand refinement lab implementation (2026-12-24)
+
+[Spatial estimation protocol](protocols/spatial-estimation.md), CVModelLab 846b752. New separate lab captures source images before sequential matched evaluation; pose VIDEO and stateless full-frame/ROI hand inference, visible wrist association, independent wrist and palm labels, offline timing. Nine synthetic/mocked worker tests passed; browser executable missing, real live inference not verified. Do not treat offline component timing as achieved FPS or accuracy. ReactionTimeCV and SDK unchanged.

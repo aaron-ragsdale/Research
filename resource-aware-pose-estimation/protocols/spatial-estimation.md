@@ -1,0 +1,18 @@
+# NEXT-03-S1 | Matched spatial estimation protocol
+
+Implemented 2026-12-24 in [CVModelLab 846b752](https://github.com/aaron-ragsdale/CVModelLab/commit/846b752e04f6d04d010a276866ae7f960ef6c4a0). [Run the lab](https://aaron-ragsdale.github.io/CVModelLab/spatial.html). No live results yet.
+
+## Research question
+Can local hand-region inference improve spatial landmark precision, availability and resource use relative to full-frame hand inference and established wrist controls?
+
+## Conditions
+- Pose raw wrist, One Euro wrist, ordinary Kalman wrist (same pose VIDEO stream; scaled from 640×480 fit back to actual source image dimensions).
+- Full-frame Hand Landmarker wrist and palm; pose-guided padded square crop Hand Landmarker wrist and palm. Hand IMAGE mode for both; identical sampled source JPEG images, quality .95. Pinned MediaPipe 0.10.36-rc.20260613; float16 version 1 models. GPU requested by default, no silent fallback. Capture 10 seconds at nominal 10 Hz, actual dimensions and timestamps retained; 720p requested, alternate 640×360. Actual camera rate and sampled rate differ.
+- ROI centered at measured wrist, scaled by 2.1× forearm length (min 18% shorter image dimension), boundary-clamped; no extrapolated scoring point. Full and crop detections associated with visible pose wrist via shared 12%-diagonal gate, one-to-one assignment, duplicate exclusion. ROI constrained to crop side. Pose absence prevents side attribution even if direct hand candidates exist. Near coincident true hands can be withheld. Raw candidate coordinates and reported handedness exported for future independent association. Palm = mean of wrist + four MCP landmarks.
+- Compare visible wrist reference only with wrist estimates, palm reference only with palm estimates. Manual source-frame annotations, overlays hidden by default. No image/video exported. Compare availability, paired counts, conditional and common-label RMSE. P95 consecutive displacement ≤250 ms is not accuracy.
+
+## Collection
+Start Lite/GPU, 720p request, 10 FPS sample, ROI 2.1×. Record rotation, rapid reach, crossed arms first; then stationary, slow reach, direction reversal, edges, face crossing, exit/reentry. Label multiple visible wrist/palm points per clip while hiding estimates; mark no occluded points. Export CSV/JSON privately. Repeat configurations and freeze before held-out comparisons. Full-frame versus ROI call order alternates across frames, timings include cold frame; pose resize, pose/model calls, full hands, 0–2 ROI calls and combined component timing reported. Offline timing cannot establish live throughput/lag or scoring accuracy. Evaluate direct hand-only association and optical flow later, before game/SDK deployment.
+
+## Validation
+Nine automated synthetic and mocked-worker tests pass; JS syntax and static DOM references checked. Chromium executable missing in execution environment, so no end-to-end browser test or real inference verification yet. No ReactionTimeCV or SDK changes.
