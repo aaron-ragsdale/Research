@@ -26,6 +26,7 @@ A related learning-sciences question is how accessible, reliable motion sensing 
 - [Reproducible analysis script](analysis/summarize_pilot.py)
 - [Data inventory and privacy](data/README.md)
 - [Temporal tracking benchmark protocol](protocols/temporal-tracking.md)
+- [Virtual hand anchor and game integration protocol](protocols/virtual-hand-anchors.md)
 - [LaTeX working manuscript](manuscript/main.tex) and [build instructions](manuscript/README.md)
 - [Manuscript outline](manuscript/outline.md)
 - [Experiment log template](experiments/TEMPLATE.md)

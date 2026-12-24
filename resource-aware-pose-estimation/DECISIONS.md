@@ -91,3 +91,7 @@ Initial live recording reached evaluation but the acceleration-noise field rejec
 ### Completed nine-task temporal pilot (2026-12-24)
 
 [Reentry](experiments/2026-12-24-temporal-reentry.md) and [aggregate synthesis](experiments/2026-12-24-temporal-summary.md): 2,691 frames and 5,382 potential observations per policy. On 5,064 common consecutive valid steps, >60 px counts 121 raw, 50 Euro, 27 Kalman, 14 hybrid. Hybrid 5,213/5,382 valid vs raw 5,192/5,382, 158 predicted outputs and 132 gated measurements. These counts show suppression, not correctness. Freeze the exploratory baseline; compare virtual anatomical anchor, adaptive noise/gating, visibility-aware prediction and selective model fusion on independently annotated held-out recordings. Keep LiteRT comparison separate and do not alter SDK scoring until contact accuracy is validated.
+
+### Experimental simulated-hand and live filtering integration (2026-12-24)
+
+Implemented [prospective hand-anchor protocol](protocols/virtual-hand-anchors.md), CVModelLab bb3a270 and ReactionTimeCV e2df854. Original control remains default; added matched projected, guarded and filtered variants plus streamed wrist controls. Predicted wrist points cannot independently score, no personal record updates in experimental modes. Forearm shortening can be legitimate; current rejection/extension values provisional. 17 synthetic/static checks passed, local browser executable unavailable; live test pending. No new accuracy or performance result or SDK default claim.
