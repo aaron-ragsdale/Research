@@ -1,0 +1,92 @@
+[
+  {
+    "filename": "reach-performance-2026-12-24T21-19-25-008Z.csv",
+    "sha256": "e9b22bdb110135893534f9de87ed3c511ac8ee7c92107540ab932846fccc0b7f",
+    "anchor": "wristEuro",
+    "windows": 56,
+    "active_windows": 30,
+    "active_elapsed_ms": [
+      18176,
+      47377
+    ],
+    "median_window_summaries": {
+      "camera_fps": 30,
+      "render_fps": 60,
+      "pose_fps": 29,
+      "inference_median_ms": 27.375,
+      "inference_p95_ms": 29.850000001490116,
+      "frame_age_p95_ms": 31.40000000386499,
+      "render_gap_p95_ms": 17.600000000093132,
+      "both_hands_fraction": 1
+    },
+    "mean_window_both_hands_fraction": 0.9977777777777778,
+    "minimum_window_both_hands_fraction": 0.9333333333333332,
+    "window_counter_sums": {
+      "observed_frames": 907,
+      "submitted_frames": 865,
+      "accepted_frames": 865,
+      "skipped_frames": 42,
+      "stale_results": 0
+    }
+  },
+  {
+    "filename": "reach-performance-2026-12-24T21-20-37-678Z.csv",
+    "sha256": "d73b936345855535038c2225a4248a9f1e45cfed2c839f10152346ec0687a450",
+    "anchor": "projected",
+    "windows": 50,
+    "active_windows": 30,
+    "active_elapsed_ms": [
+      14127,
+      43378
+    ],
+    "median_window_summaries": {
+      "camera_fps": 30,
+      "render_fps": 60,
+      "pose_fps": 29.5,
+      "inference_median_ms": 27.60000000149012,
+      "inference_p95_ms": 30.149999998509884,
+      "frame_age_p95_ms": 31.6000000028871,
+      "render_gap_p95_ms": 17.600000000093132,
+      "both_hands_fraction": 1
+    },
+    "mean_window_both_hands_fraction": 0.9777777777777777,
+    "minimum_window_both_hands_fraction": 0.4,
+    "window_counter_sums": {
+      "observed_frames": 908,
+      "submitted_frames": 874,
+      "accepted_frames": 875,
+      "skipped_frames": 34,
+      "stale_results": 0
+    }
+  },
+  {
+    "filename": "reach-performance-2026-12-24T21-21-52-346Z.csv",
+    "sha256": "398a117008902a86c23ac83763730c0eced5d8cde094246b61528a652b00561e",
+    "anchor": "projectedEuro",
+    "windows": 55,
+    "active_windows": 29,
+    "active_elapsed_ms": [
+      21202,
+      49434
+    ],
+    "median_window_summaries": {
+      "camera_fps": 30,
+      "render_fps": 60,
+      "pose_fps": 29,
+      "inference_median_ms": 27.399999998509884,
+      "inference_p95_ms": 29.299999997019768,
+      "frame_age_p95_ms": 31.300000003073364,
+      "render_gap_p95_ms": 17.600000000093132,
+      "both_hands_fraction": 1
+    },
+    "mean_window_both_hands_fraction": 0.9650517542754128,
+    "minimum_window_both_hands_fraction": 0.8214285714285714,
+    "window_counter_sums": {
+      "observed_frames": 878,
+      "submitted_frames": 839,
+      "accepted_frames": 839,
+      "skipped_frames": 39,
+      "stale_results": 0
+    }
+  }
+]

@@ -100,3 +100,8 @@ Implemented [prospective hand-anchor protocol](protocols/virtual-hand-anchors.md
 ### Projected hand preliminary live negative result (2026-12-24)
 
 [NEXT-02-J1](experiments/2026-12-24-projected-hand-game.md): selected guarded + Euro projected hand felt worse to developer. In ~7 seconds active gameplay, common-step p95 65.54 px projectedEuro vs 47.34 px wristEuro, >60 px steps 18 vs 7 (293 common pairs); 321 vs 348 finite positions (422 potential observations). Geometry guard rejected 26 additional positions versus raw projection. Runtime median window pose rate 29.5 FPS; all-anchor processing p95 0.10 ms. No independent reference or event data, so displacement cannot establish accuracy. Do not promote fixed extrapolation as default. Retain experimental modes for research; next compare wrist Euro, ordinary Kalman, and original control in matched gameplay with event/latency metrics. Keep SDK unchanged until validation.
+
+
+### Repeat anchor runtime and proposed spatial refinement (2026-12-24)
+
+[NEXT-02-J2](experiments/2026-12-24-anchor-runtime-repeats.md): 3 Classic live rounds, 89 active windows. All modes 29–29.5 pose FPS and 60 render FPS, median window inference 27.375–27.60 ms. Mean reported both-hands fraction wristEuro 99.78%, projected 97.78%, projectedEuro 96.51%; not accuracy or matched clips. Next prioritize mapping validation, independent wrist/palm annotations, direct hand model and pose-guided hand-region refinement at matched compute budgets, with occlusion/identity and hit metrics. No SDK change.
