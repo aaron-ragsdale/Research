@@ -143,3 +143,7 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### Adaptive hand refinement (2026-12-24)
 
 [Protocol](protocols/adaptive-refinement.md), CVModelLab d2542e2: actual scheduled crop calls on identical captured images, pose fallback on skipped/failed hand refinements. No stale outputs, no rescue of missing pose ROI yet. Eight synthetic/mocked worker tests passed; live validation pending, no SDK changes.
+
+### Face/out-of-frame spatial observation (2026-12-24)
+
+[Results](experiments/2026-12-24-spatial-face.md): user reported hands left frame at times; body wrist 150/200, full hand 33/200, ROI 29/200. In 21 frames with neither pose wrist, direct hand detector returned zero candidates. Do not conflate true absent/occluded hands with error; association depends on pose wrist. Test F remains separate, prioritize independent visible/occluded/out-of-frame labels and accurate reentry assessment; no SDK changes.
