@@ -42,6 +42,8 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-CAM2 | 2026-12-24 | [Live 360p/1080p resolution pilot](2026-12-24-camera-resolution-game.md) | Two 30-window sessions; resolution verified, same-camera assumption unconfirmed | Exploratory measured |
 | NEXT-03-CAM3 | 2026-12-25 | [480p Classic](2026-12-25-lower-resolution.md) | 30 active windows | Exploratory measured |
 | NEXT-03-S1-C | 2026-12-25 | [360p rotation](2026-12-25-lower-resolution.md) | 100 frames | Exploratory measured |
+| NEXT-03-CAM4 | 2026-12-25 | [360p gameplay repeat](2026-12-25-capture-roi.md) | 30 active windows; 295 skips | Exploratory measured |
+| NEXT-03-CAPROI | 2026-12-25 | [Capture / ROI comparison](2026-12-25-capture-roi.md) | B–E matched images, IMAGE mode | Implemented, live data pending |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | [Hardware-aware reference, constraint and recovery](../protocols/hardware-aware-evaluation.md) | Favorable raw reference, isolated constraints, fixed and adaptive recovery, then combined and cross-device tests | Proposed |
 
@@ -75,6 +77,8 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-CAM2 | reach-performance-2026-12-24T22-55-15-361Z.csv; comparison NEXT-03-CAM1 | ReactionTimeCV 65d96f7 associated; latest camera identity not independently confirmed |
 | NEXT-03-CAM3 | reach-performance-2026-12-25T09-52-59-874Z.csv | ReactionTimeCV, served revision unknown |
 | NEXT-03-S1-C | spatial-rotation-raw-2026-12-25T09-51-47.506Z.csv | CVModelLab spatial, served revision unknown |
+
+| NEXT-03-CAM4 | reach-performance-2026-12-25T16-58-18-246Z.csv | Served revision not exported; camera identity unconfirmed |
 
 Other implemented tools without validated pilot data: CVModelLab LiteRT runtime benchmark (4d81c8e); CVTrainingStudio export workflow (09f9ffc); CVModelLab hardware profile and sustained replay (e9e4d79). These remain pending experiments, not reported performance claims.
 

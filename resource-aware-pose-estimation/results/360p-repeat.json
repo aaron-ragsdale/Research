@@ -1,0 +1,48 @@
+{
+  "filename": "reach-performance-2026-12-25T16-58-18-246Z.csv",
+  "sha256": "5b7d173b2013c67fbed81d412cd3dbb81af487ad62cd25c8b00a30a1d133c16f",
+  "active_windows": 30,
+  "active_elapsed_ms": [
+    13076,
+    42342
+  ],
+  "configuration": [
+    {
+      "sdk_version": "0.10.36-rc.20260613",
+      "engine": "worker",
+      "delegate": "GPU",
+      "requested_engine": "auto",
+      "requested_delegate": "GPU",
+      "model": "smooth",
+      "camera_width": 640,
+      "camera_height": 360,
+      "hand_anchor": "fingers",
+      "enhancement": false,
+      "light_mode": "off",
+      "game_mode": "classic"
+    }
+  ],
+  "median_window_metrics": {
+    "camera_fps": 30,
+    "pose_fps": 20,
+    "render_fps": 60,
+    "inference_median_ms": 30.599999997764826,
+    "inference_p95_ms": 47.399999998509884,
+    "frame_age_p95_ms": 48.95000000000073,
+    "preprocess_p95_ms": 0,
+    "round_trip_p95_ms": 47.75,
+    "render_gap_p95_ms": 17.599999999998545,
+    "luma": 97.5
+  },
+  "mean_window_two_hands_fraction": 0.9865079365079364,
+  "windows_full_two_hands": 28,
+  "window_counts": {
+    "observed_frames": 907,
+    "submitted_frames": 612,
+    "accepted_frames": 612,
+    "skipped_frames": 295,
+    "stale_results": 0,
+    "overwritten_results": 0,
+    "render_gaps_over_50ms": 0
+  }
+}

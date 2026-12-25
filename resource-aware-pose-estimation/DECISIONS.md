@@ -168,3 +168,8 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### Lower resolution pilots (2026-12-25)
 
 [480p gameplay and 360p rotation](experiments/2026-12-25-lower-resolution.md) support repeating explicit 360p game capture and inspecting hand crops before changing SDK defaults. Camera identity and spatial accuracy remain unresolved.
+
+
+### Capture / ROI comparison (2026-12-25)
+
+[360p repeat and B–E protocol](experiments/2026-12-25-capture-roi.md). Lower resolution did not guarantee faster execution: latest 360p game had 20 pose FPS versus earlier 29. Separate same-image input processing from source capture and live VIDEO tracking. No SDK changes.
