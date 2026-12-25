@@ -163,3 +163,8 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### Live capture resolution pilot (2026-12-24)
 
 [Results](experiments/2026-12-24-camera-resolution-game.md): 640×360 vs 1920×1080; 30 active windows each, assumed same external camera (latest identity unconfirmed). Median inference 21.475→28.55 ms; pose 29→27.25 FPS; frame-age p95 window median 29→38.35 ms; skipped/observed 17/895→68/889; two-hand eligibility 100% and render 60 both. Different live sessions and luma 107→100, no ground-truth labels. Provisional 360p candidate for ReactionTimeCV on tested device; repeat and include 720p and task accuracy, record actual camera label. No causal resolution claim or SDK change.
+
+
+### Lower resolution pilots (2026-12-25)
+
+[480p gameplay and 360p rotation](experiments/2026-12-25-lower-resolution.md) support repeating explicit 360p game capture and inspecting hand crops before changing SDK defaults. Camera identity and spatial accuracy remain unresolved.

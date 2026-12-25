@@ -1,0 +1,107 @@
+{
+  "game": {
+    "filename": "reach-performance-2026-12-25T09-52-59-874Z.csv",
+    "sha256": "68568ff92ef94ba4074ec04c8fe67e9fab3b3e2273ba354c9fa31f07b69cc571",
+    "active_windows": 30,
+    "active_elapsed_ms": [
+      9069,
+      38352
+    ],
+    "configuration": [
+      {
+        "sdk_version": "0.10.36-rc.20260613",
+        "engine": "worker",
+        "delegate": "GPU",
+        "requested_engine": "auto",
+        "requested_delegate": "GPU",
+        "model": "smooth",
+        "camera_width": 853,
+        "camera_height": 480,
+        "hand_anchor": "fingers",
+        "enhancement": false,
+        "light_mode": "off",
+        "game_mode": "classic"
+      }
+    ],
+    "median_window_metrics": {
+      "camera_fps": 30.0,
+      "pose_fps": 24.3,
+      "render_fps": 60.0,
+      "inference_median_ms": 25.22499999962747,
+      "inference_p95_ms": 33.60000000149012,
+      "frame_age_p95_ms": 35.149999999999636,
+      "preprocess_p95_ms": 0.0,
+      "round_trip_p95_ms": 33.899999998509884,
+      "render_gap_p95_ms": 17.599999999998545,
+      "luma": 104.5
+    },
+    "mean_window_two_hands_fraction": 0.99472049689441,
+    "windows_full_two_hands": 27,
+    "window_counts": {
+      "observed_frames": 906,
+      "submitted_frames": 744,
+      "accepted_frames": 744,
+      "skipped_frames": 162,
+      "stale_results": 0,
+      "overwritten_results": 0,
+      "render_gaps_over_50ms": 0
+    }
+  },
+  "rotation": {
+    "filename": "spatial-rotation-raw-2026-12-25T09-51-47.506Z.csv",
+    "sha256": "b3712c0c05ee60c8d7cf0a4db4d3b2462354a736a31fc22cfa5ab0a568bccb40",
+    "frames": 100,
+    "config": [
+      {
+        "image_w": 640,
+        "image_h": 360,
+        "pose_model": "lite",
+        "delegate": "GPU",
+        "task": "rotation",
+        "preprocess": "raw"
+      }
+    ],
+    "duration_ms": 9896.100000000002,
+    "available": {
+      "fullPalm": {
+        "left": 31,
+        "right": 54
+      },
+      "fullWrist": {
+        "left": 31,
+        "right": 54
+      },
+      "poseWrist": {
+        "left": 89,
+        "right": 87
+      },
+      "roiPalm": {
+        "left": 6,
+        "right": 4
+      },
+      "roiWrist": {
+        "left": 6,
+        "right": 4
+      },
+      "wristEuro": {
+        "left": 89,
+        "right": 87
+      },
+      "wristKalman": {
+        "left": 89,
+        "right": 87
+      }
+    },
+    "labels": 0,
+    "totals": {
+      "full_candidates": 112,
+      "roi_candidates": 12,
+      "roi_calls": 176
+    },
+    "median_ms": {
+      "pose_ms": 12.5,
+      "full_hand_ms": 19.10000000149012,
+      "roi_hand_ms": 23.850000005215406
+    }
+  }
+}
