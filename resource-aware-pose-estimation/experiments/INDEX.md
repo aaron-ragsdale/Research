@@ -57,6 +57,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-04-MATH-B3R | 2026-12-25 | [MathReact Worker 1080p repeat](2026-12-25-mathreact-worker-1080p-repeat.md) | 1,153 accepted, 1,175 busy skips; 60 FPS rendering restored, sustained latency increase | Exploratory measured |
 | NEXT-04-MATH-B3U | 2026-12-25 | [MathReact Worker 1080p unlimited](2026-12-25-mathreact-worker-1080p-unlimited.md) | 1,221 accepted, 990 busy skips, zero cap skips; actual configuration differs from planned main 360p | Exploratory measured |
 | NEXT-04-MATH-B2U | 2026-12-25 | [MathReact Main 360p unlimited scheduling](2026-12-25-mathreact-main-360p-unlimited.md) | 1,771/1,771 observed accepted, 29.5 FPS, occasional render gaps | Exploratory measured |
+| NEXT-05-CAM-A | 2026-12-25 | [External vs built-in 720p profile](2026-12-25-camera-profile-720p-first.md) | Two 10-second camera-only runs, CSV only; scene-dependent image proxies | Exploratory measured |
 
 ## Source-to-experiment mapping
 
