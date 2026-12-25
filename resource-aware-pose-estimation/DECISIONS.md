@@ -244,3 +244,7 @@ Following the shared worker/runtime/scheduling update, the developer reported th
 ### First cross-camera profile export (2026-12-25)
 
 [Results](experiments/2026-12-25-camera-profile-720p-first.md): both actual 720p/30; external vs built-in observed 29.4 vs 29.9 FPS, p95 callback gaps 47.5 vs 48.4 ms, thumbnail edge-energy proxy 3733.1 vs 706.8, luma 84.3 vs 101.9 and near-limits 22.6% vs 2.7%. Two runs only, uncontrolled framing/exposure/scene and no independent optical/landmark labels; no optical sharpness ratio or tracking effect claimed. CSV only, capability JSON still needed. Repeat 720p with matched scene, then 360p/1080p, iPad separately. No SDK change.
+
+### Cross-camera JSON: media time vs callback timing (2026-12-25)
+
+[Same 720p pilot, JSON follow-up](experiments/2026-12-25-camera-profile-720p-first.md): browser capability maxima external 1920×1080 and built-in 1280×720, frame-rate maxima both ~30; actual 720p30 resizeMode none. Media timestamp p95 intervals 34.067/33.733 ms vs callback wall-clock p95 47.2/48.23, maximum media gaps 34.166/33.933 vs callback 81.2/50.4. No presented-counter jumps. Source timestamps are not sensor exposure times. Same two original runs, not added repetitions. This motivates source-time-paced scheduling and independent callback-age telemetry; not yet proof of improved inference scheduling. No SDK changes.
