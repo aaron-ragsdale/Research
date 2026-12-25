@@ -173,3 +173,8 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### Capture / ROI comparison (2026-12-25)
 
 [360p repeat and B–E protocol](experiments/2026-12-25-capture-roi.md). Lower resolution did not guarantee faster execution: latest 360p game had 20 pose FPS versus earlier 29. Separate same-image input processing from source capture and live VIDEO tracking. No SDK changes.
+
+
+### First matched capture / ROI result (2026-12-25)
+
+[Built-in 360p comparison](experiments/2026-12-25-capture-roi-built-in.md): B/C identical inputs/results, D reduced supplied pixels by 19.64% but increased offline median total cost and reduced wrist availability, E 83 hand calls, 26 fresh hand outputs, equal availability. No reference labels and no 1080p evidence. Explicit camera selection added for next run. No SDK change.

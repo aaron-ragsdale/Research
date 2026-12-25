@@ -1,0 +1,141 @@
+{
+  "filename": "capture-roi-rapid-comparison-2026-12-25T17-05-29.251Z.csv",
+  "sha256": "d22be109630d3b25c5e66249b567ab2679ecfa0fe1b4c874b8a02bc98db48fee",
+  "camera_labels": [
+    "FaceTime HD Camera (Built-in) (05ac:8514)"
+  ],
+  "config": [
+    {
+      "image_w": 640,
+      "image_h": 360,
+      "pose_model": "lite",
+      "delegate": "GPU",
+      "task": "rapid",
+      "pose_mode": "IMAGE"
+    }
+  ],
+  "runs": {
+    "bodyROI": {
+      "frames": 150,
+      "clip_duration_ms": 9929.5,
+      "possible": 300,
+      "available": 231,
+      "pose_available": 231,
+      "labels": 0,
+      "hand_calls": 0,
+      "hand_used": 0,
+      "mean_pose_pixels": 185152.27333333335,
+      "global_frames": 76,
+      "p50_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 19.899999998509884,
+        "roi_ms": 0.0,
+        "total_ms": 20.0,
+        "round_trip_ms": 22.150000002235174
+      },
+      "p95_ms": {
+        "resize_ms": 0.2000000029802322,
+        "pose_ms": 22.200000002980232,
+        "roi_ms": 0.1000000014901161,
+        "total_ms": 22.56499999687075,
+        "round_trip_ms": 24.80000000447035
+      },
+      "first_total_ms": 480.8000000044704,
+      "median_total_excluding_first": 20.0
+    },
+    "downsample": {
+      "frames": 150,
+      "clip_duration_ms": 9929.5,
+      "possible": 300,
+      "available": 243,
+      "pose_available": 243,
+      "labels": 0,
+      "hand_calls": 0,
+      "hand_used": 0,
+      "mean_pose_pixels": 230400.0,
+      "global_frames": 150,
+      "p50_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 17.100000001490116,
+        "roi_ms": 0.0,
+        "total_ms": 17.100000001490116,
+        "round_trip_ms": 19.5
+      },
+      "p95_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 18.755000003799793,
+        "roi_ms": 0.0,
+        "total_ms": 18.755000003799793,
+        "round_trip_ms": 21.355000001192092
+      },
+      "first_total_ms": 447.2000000029802,
+      "median_total_excluding_first": 17.100000001490116
+    },
+    "hybrid": {
+      "frames": 150,
+      "clip_duration_ms": 9929.5,
+      "possible": 300,
+      "available": 243,
+      "pose_available": 243,
+      "labels": 0,
+      "hand_calls": 83,
+      "hand_used": 26,
+      "mean_pose_pixels": 230400.0,
+      "global_frames": 150,
+      "p50_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 17.049999997019768,
+        "roi_ms": 0.0,
+        "total_ms": 18.050000000745058,
+        "round_trip_ms": 20.25
+      },
+      "p95_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 19.19999999552965,
+        "roi_ms": 28.309999997168777,
+        "total_ms": 45.98499999567865,
+        "round_trip_ms": 48.01000000014901
+      },
+      "first_total_ms": 1144.60000000149,
+      "median_total_excluding_first": 17.899999998509884
+    },
+    "native": {
+      "frames": 150,
+      "clip_duration_ms": 9929.5,
+      "possible": 300,
+      "available": 243,
+      "pose_available": 243,
+      "labels": 0,
+      "hand_calls": 0,
+      "hand_used": 0,
+      "mean_pose_pixels": 230400.0,
+      "global_frames": 150,
+      "p50_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 17.100000001490116,
+        "roi_ms": 0.0,
+        "total_ms": 17.149999998509884,
+        "round_trip_ms": 19.5
+      },
+      "p95_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 18.899999998509884,
+        "roi_ms": 0.1000000014901161,
+        "total_ms": 18.954999999329445,
+        "round_trip_ms": 21.254999999701976
+      },
+      "first_total_ms": 469.29999999701977,
+      "median_total_excluding_first": 17.100000001490116
+    }
+  },
+  "crop_subset": {
+    "frames": 74,
+    "mean_pose_pixels": 138681.63513513515,
+    "body_roi_median_total_ms": 21.049999997019768,
+    "native_same_frames_median_total_ms": 17.099999997764826
+  },
+  "native_downsample_shared": {
+    "count": 243,
+    "max_difference_px": 0.0
+  }
+}
