@@ -51,6 +51,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | [Hardware-aware reference, constraint and recovery](../protocols/hardware-aware-evaluation.md) | Favorable raw reference, isolated constraints, fixed and adaptive recovery, then combined and cross-device tests | Proposed |
 | NEXT-04-MATH-A | 2026-12-25 | [MathReact worker baseline](2026-12-25-mathreact-baseline.md) | 1,798 accepted, 504 busy skips, 78 active windows, no reference labels | Exploratory measured |
+| NEXT-04-MATH-B1 | 2026-12-25 | [MathReact main GPU 1080p pilot](2026-12-25-mathreact-main-1080p.md) | 1,517 accepted, 399 rate-limited, resolution/backend both changed | Exploratory measured |
 
 ## Source-to-experiment mapping
 
