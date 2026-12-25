@@ -212,3 +212,7 @@ Following the shared worker/runtime/scheduling update, the developer reported th
 ### MathReact first quantitative worker baseline (2026-12-25)
 
 [Results](experiments/2026-12-25-mathreact-baseline.md): external EMEET actual 640×360, Lite Worker/GPU, 1,798 accepted / 2,302 observed (21.9% busy skips), 23.0 accepted results/s, 60 render FPS median, 30.3 ms inference median (43.615 p95), 32 ms result age median, 100% conditional two-hand eligibility. Tail inference worsened in last chronological third; no causal attribution. No stale gameplay, one countdown stale. 32/40 math answers correct, no independent spatial/contact labels. Preserve current implementation and run matched main/GPU then hidden background; no SDK changes. Raw exports remain private; source hashes in notebook.
+
+### MathReact main GPU 1080p pilot (2026-12-25)
+
+[Results](experiments/2026-12-25-mathreact-main-1080p.md): B1 actual 1920×1080, main/GPU, Lite, 1,517 accepted, 399 rate-limited, zero busy/stale gameplay; 16.2 ms median model call vs 30.3 worker/360p, 17.6 ms median result age vs 32.0. Equal first-60-second window had 2/60 vs 0/60 windows with p95 render gap >20 ms. Different actual resolution and live movement confound backend attribution. Complete 2×2: main/360p next, worker/1080p thereafter, then repeat conditions and validate spatial outcomes independently. Do not change SDK defaults yet. No raw data published.
