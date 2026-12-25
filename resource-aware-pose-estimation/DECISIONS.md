@@ -228,3 +228,7 @@ Following the shared worker/runtime/scheduling update, the developer reported th
 ### MathReact 1080p worker repeat: runtime state matters (2026-12-25)
 
 [Results](experiments/2026-12-25-mathreact-worker-1080p-repeat.md): same reported Worker/GPU Lite 1920×1080 as B3; render cadence returned from 30 to ~60 FPS, model median 22.4→43.8 ms, accepted 26.1→14.6/s, busy skips 9.94%→50.47%. Repeat chronological-third median model time 32.8/35.3/68.35 ms. No fallback; no independent thermal, display or GPU-contention evidence. Static benchmark alone may not characterize sustained behavior; design SDK runtime measurements and guardrails, not universal backend/resolution rules. Next main/GPU 360p 30 camera/Unlimited inference (compare B2), then hidden vs background with matched render cadence and repeated conditions. No SDK changes or raw publication.
+
+### MathReact Worker 1080p unlimited exploratory run (2026-12-25)
+
+[Results](experiments/2026-12-25-mathreact-worker-1080p-unlimited.md): actual worker/GPU 1080p, inference unlimited, 1,221 accepted/2,211 observed, 990 busy skips, 16.28 accepted/s, 60 render FPS, model median 34.1 ms with stable thirds 34.4/34.0/34.2. Capped worker runs had zero rate-limited skips, so no evidence that removing cap caused the observed improved consistency. Main/GPU 360p unlimited still pending; compare to B2 where 460 opportunities were limited. SDK unchanged, raw sources private.
