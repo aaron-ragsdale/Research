@@ -216,3 +216,7 @@ Following the shared worker/runtime/scheduling update, the developer reported th
 ### MathReact main GPU 1080p pilot (2026-12-25)
 
 [Results](experiments/2026-12-25-mathreact-main-1080p.md): B1 actual 1920×1080, main/GPU, Lite, 1,517 accepted, 399 rate-limited, zero busy/stale gameplay; 16.2 ms median model call vs 30.3 worker/360p, 17.6 ms median result age vs 32.0. Equal first-60-second window had 2/60 vs 0/60 windows with p95 render gap >20 ms. Different actual resolution and live movement confound backend attribution. Complete 2×2: main/360p next, worker/1080p thereafter, then repeat conditions and validate spatial outcomes independently. Do not change SDK defaults yet. No raw data published.
+
+### MathReact main GPU 360p pilot (2026-12-25)
+
+[Results](experiments/2026-12-25-mathreact-main-360p.md): Lite main/GPU at actual 640×360, model median 20.6 ms vs worker A 30.3 (32% lower), result age 21.5 vs 32 ms, render median ~60 FPS; 1429 accepted, 460 rate-limited, zero busy and gameplay stale, both hands eligible on every accepted result. 24/26 math answers correct; no CV accuracy inference. Capture matches A, but one live run per cell and differences in lighting/movements/order. Complete worker/1080p, then repeat conditions. Rate limiter now deserves separate 30 vs unlimited comparison on matched capture because main runs skip only due to cap. SDK unchanged; raw exports remain private.
