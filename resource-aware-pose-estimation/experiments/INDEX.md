@@ -50,6 +50,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-PIPE-A | 2026-12-25 | [Input pipeline forward, EMEET 640×480](2026-12-25-input-pipeline-forward.md) | 148 matched images; all five same dimensions; forward only | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | [Hardware-aware reference, constraint and recovery](../protocols/hardware-aware-evaluation.md) | Favorable raw reference, isolated constraints, fixed and adaptive recovery, then combined and cross-device tests | Proposed |
+| NEXT-04-MATH-A | 2026-12-25 | [MathReact worker baseline](2026-12-25-mathreact-baseline.md) | 1,798 accepted, 504 busy skips, 78 active windows, no reference labels | Exploratory measured |
 
 ## Source-to-experiment mapping
 
