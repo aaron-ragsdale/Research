@@ -232,3 +232,7 @@ Following the shared worker/runtime/scheduling update, the developer reported th
 ### MathReact Worker 1080p unlimited exploratory run (2026-12-25)
 
 [Results](experiments/2026-12-25-mathreact-worker-1080p-unlimited.md): actual worker/GPU 1080p, inference unlimited, 1,221 accepted/2,211 observed, 990 busy skips, 16.28 accepted/s, 60 render FPS, model median 34.1 ms with stable thirds 34.4/34.0/34.2. Capped worker runs had zero rate-limited skips, so no evidence that removing cap caused the observed improved consistency. Main/GPU 360p unlimited still pending; compare to B2 where 460 opportunities were limited. SDK unchanged, raw sources private.
+
+### MathReact Main 360p unlimited scheduler comparison (2026-12-25)
+
+[Results](experiments/2026-12-25-mathreact-main-360p-unlimited.md): actual main/GPU 640×360 at 30 FPS, Lite unlimited. All 1,771 observed opportunities accepted (29.52/s vs B2 22.33; capped B2 skipped 460 due to limit). No busy/gameplay stale, 100% conditional two-hand eligibility. Median model 18.3 ms, age 20.0 ms, render ~60 FPS, yet 5/60 windows with p95 gaps >20 ms vs 0/60 capped first 60s. Luma/movement/system state uncontrolled, no independent accuracy. Source-paced scheduling is promising but repeat before default selection; next B2U hidden camera vs background to investigate concurrent rendering, then alternating repeated conditions. No SDK changes or raw data published.
