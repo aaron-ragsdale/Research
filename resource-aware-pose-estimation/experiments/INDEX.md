@@ -46,6 +46,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-CAPROI | 2026-12-25 | [Capture / ROI comparison](2026-12-25-capture-roi.md) | B–E matched images, IMAGE mode | Implemented, live data pending |
 | NEXT-03-CAPROI-A | 2026-12-25 | [Matched capture / ROI: built-in 360p](2026-12-25-capture-roi-built-in.md) | 150 frames, four policies, no reference labels | Exploratory measured |
 | NEXT-03-CAPROI-B | 2026-12-25 | [Matched capture / ROI: EMEET 1080p](2026-12-25-capture-roi-emeet.md) | 148 matched frames, actual external 1080p, no reference labels | Exploratory measured |
+| NEXT-03-PIPE | 2026-12-25 | [Browser input pipeline and wrist labels](../protocols/input-pipeline.md) | Five matched input paths, ACK probes, reversed order | Implemented, measurements pending |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | [Hardware-aware reference, constraint and recovery](../protocols/hardware-aware-evaluation.md) | Favorable raw reference, isolated constraints, fixed and adaptive recovery, then combined and cross-device tests | Proposed |
 

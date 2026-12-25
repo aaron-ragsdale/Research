@@ -183,3 +183,8 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### External 1080p capture / ROI result (2026-12-25)
 
 [EMEET 1080p](experiments/2026-12-25-capture-roi-emeet.md): D 26.8 vs B 29.4 ms median total, 32.43% fewer input pixels; 296/296 available for all. C 35.8 ms despite smaller supplied image; potential deferred canvas/GPU processing and order effects require input-type controls. E 43 hand calls, 23 used, p95 62.28 ms. No labels, no accuracy or live FPS claim. Camera selector verified by export. No SDK change.
+
+
+### Browser input pipeline isolation (2026-12-25)
+
+[Protocol](protocols/input-pipeline.md): five matched input paths, no-model ACK, stage timings, forward/reverse order, warmup excluded and blinded visible wrist labeling. Measurements pending. Timing cannot directly identify GPU transfers. No SDK changes.
