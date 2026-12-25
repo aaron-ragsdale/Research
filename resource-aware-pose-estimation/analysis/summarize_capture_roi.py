@@ -17,4 +17,11 @@ out['crop_subset']={'frames':len(ids),'mean_pose_pixels':float(b.loc[ids].pixels
 w=d.pivot(index=['frame','side'],columns='policy',values=['fused_x','fused_y'])
 delta=np.hypot(w['fused_x'].native-w['fused_x'].downsample,w['fused_y'].native-w['fused_y'].downsample)
 out['native_downsample_shared']={'count':int(delta.count()),'max_difference_px':float(delta.max())}
+out['native_reference_disagreement']={}
+for policy in ['downsample','bodyROI','hybrid']:
+    delta=np.hypot(w['fused_x'].native-w['fused_x'][policy],w['fused_y'].native-w['fused_y'][policy]).dropna()
+    out['native_reference_disagreement'][policy]={'paired':len(delta),'median_px':float(delta.median()) if len(delta) else None,'p95_px':float(delta.quantile(.95)) if len(delta) else None,'rmse_px':float(np.sqrt((delta*delta).mean())) if len(delta) else None}
+if 'requested_width' in d:
+    out['requested_dimensions']=d[['requested_width','requested_height']].drop_duplicates().to_dict('records')
 print(json.dumps(out,indent=2,allow_nan=False))
+

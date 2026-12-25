@@ -45,6 +45,7 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-CAM4 | 2026-12-25 | [360p gameplay repeat](2026-12-25-capture-roi.md) | 30 active windows; 295 skips | Exploratory measured |
 | NEXT-03-CAPROI | 2026-12-25 | [Capture / ROI comparison](2026-12-25-capture-roi.md) | B–E matched images, IMAGE mode | Implemented, live data pending |
 | NEXT-03-CAPROI-A | 2026-12-25 | [Matched capture / ROI: built-in 360p](2026-12-25-capture-roi-built-in.md) | 150 frames, four policies, no reference labels | Exploratory measured |
+| NEXT-03-CAPROI-B | 2026-12-25 | [Matched capture / ROI: EMEET 1080p](2026-12-25-capture-roi-emeet.md) | 148 matched frames, actual external 1080p, no reference labels | Exploratory measured |
 | NEXT-03 | TBD | Live game contact evaluation | False and missed hits, reaction-time reference, latency | Planned |
 | NEXT-04 | TBD | [Hardware-aware reference, constraint and recovery](../protocols/hardware-aware-evaluation.md) | Favorable raw reference, isolated constraints, fixed and adaptive recovery, then combined and cross-device tests | Proposed |
 
@@ -82,6 +83,8 @@ Append every completed or failed experiment with a stable ID, date, data provena
 | NEXT-03-CAM4 | reach-performance-2026-12-25T16-58-18-246Z.csv | Served revision not exported; camera identity unconfirmed |
 
 | NEXT-03-CAPROI-A | capture-roi-rapid-comparison-2026-12-25T17-05-29.251Z.csv | CVModelLab 8e9e503 associated; actual FaceTime HD 640×360 |
+
+| NEXT-03-CAPROI-B | capture-roi-rapid-comparison-2026-12-25T17-09-14.860Z.csv | CVModelLab fbca6b4 associated; EMEET 1080p requested/delivered |
 
 Other implemented tools without validated pilot data: CVModelLab LiteRT runtime benchmark (4d81c8e); CVTrainingStudio export workflow (09f9ffc); CVModelLab hardware profile and sustained replay (e9e4d79). These remain pending experiments, not reported performance claims.
 

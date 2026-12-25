@@ -1,0 +1,167 @@
+{
+  "filename": "capture-roi-rapid-comparison-2026-12-25T17-09-14.860Z.csv",
+  "sha256": "7ca2423c9446d09df27ca5762bf8e3c92450653109ab7c278479fb25d65cbce5",
+  "camera_labels": [
+    "HD Webcam eMeet C960 (328f:006d)"
+  ],
+  "config": [
+    {
+      "image_w": 1920,
+      "image_h": 1080,
+      "pose_model": "lite",
+      "delegate": "GPU",
+      "task": "rapid",
+      "pose_mode": "IMAGE"
+    }
+  ],
+  "runs": {
+    "bodyROI": {
+      "frames": 148,
+      "clip_duration_ms": 9965.0,
+      "possible": 296,
+      "available": 296,
+      "pose_available": 296,
+      "labels": 0,
+      "hand_calls": 0,
+      "hand_used": 0,
+      "mean_pose_pixels": 1401081.0810810812,
+      "global_frames": 39,
+      "p50_ms": {
+        "resize_ms": 0.1000000014901161,
+        "pose_ms": 26.69999999552965,
+        "roi_ms": 0.0,
+        "total_ms": 26.799999997019768,
+        "round_trip_ms": 41.54999999701977
+      },
+      "p95_ms": {
+        "resize_ms": 0.2000000029802322,
+        "pose_ms": 31.92999999895692,
+        "roi_ms": 0.0999999940395355,
+        "total_ms": 31.92999999895692,
+        "round_trip_ms": 47.424999996647244
+      },
+      "first_total_ms": 646.8999999985099,
+      "median_total_excluding_first": 26.799999997019768
+    },
+    "downsample": {
+      "frames": 148,
+      "clip_duration_ms": 9965.0,
+      "possible": 296,
+      "available": 296,
+      "pose_available": 296,
+      "labels": 0,
+      "hand_calls": 0,
+      "hand_used": 0,
+      "mean_pose_pixels": 230400.0,
+      "global_frames": 148,
+      "p50_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 35.79999999701977,
+        "roi_ms": 0.0,
+        "total_ms": 35.79999999701977,
+        "round_trip_ms": 50.69999999552965
+      },
+      "p95_ms": {
+        "resize_ms": 0.1000000014901161,
+        "pose_ms": 36.83000000007451,
+        "roi_ms": 0.1000000014901161,
+        "total_ms": 36.865000000596055,
+        "round_trip_ms": 52.26499999910593
+      },
+      "first_total_ms": 503.40000000596046,
+      "median_total_excluding_first": 35.79999999701977
+    },
+    "hybrid": {
+      "frames": 148,
+      "clip_duration_ms": 9965.0,
+      "possible": 296,
+      "available": 296,
+      "pose_available": 296,
+      "labels": 0,
+      "hand_calls": 43,
+      "hand_used": 23,
+      "mean_pose_pixels": 230400.0,
+      "global_frames": 148,
+      "p50_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 35.20000000298023,
+        "roi_ms": 0.0,
+        "total_ms": 35.649999998509884,
+        "round_trip_ms": 50.30000000447035
+      },
+      "p95_ms": {
+        "resize_ms": 0.1000000014901161,
+        "pose_ms": 38.29999999701977,
+        "roi_ms": 25.86500000096859,
+        "total_ms": 62.27999999821189,
+        "round_trip_ms": 75.92999999746682
+      },
+      "first_total_ms": 932.4000000059604,
+      "median_total_excluding_first": 35.60000000149012
+    },
+    "native": {
+      "frames": 148,
+      "clip_duration_ms": 9965.0,
+      "possible": 296,
+      "available": 296,
+      "pose_available": 296,
+      "labels": 0,
+      "hand_calls": 0,
+      "hand_used": 0,
+      "mean_pose_pixels": 2073600.0,
+      "global_frames": 148,
+      "p50_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 29.350000001490116,
+        "roi_ms": 0.0,
+        "total_ms": 29.399999998509884,
+        "round_trip_ms": 44.149999998509884
+      },
+      "p95_ms": {
+        "resize_ms": 0.0,
+        "pose_ms": 31.165000002458694,
+        "roi_ms": 0.1000000014901161,
+        "total_ms": 31.26499999910593,
+        "round_trip_ms": 46.43000000156462
+      },
+      "first_total_ms": 578.5,
+      "median_total_excluding_first": 29.399999998509884
+    }
+  },
+  "crop_subset": {
+    "frames": 109,
+    "mean_pose_pixels": 1160455.0458715595,
+    "body_roi_median_total_ms": 26.5,
+    "native_same_frames_median_total_ms": 29.5
+  },
+  "native_downsample_shared": {
+    "count": 296,
+    "max_difference_px": 26.34756699032326
+  },
+  "native_reference_disagreement": {
+    "downsample": {
+      "paired": 296,
+      "median_px": 6.315205183945892,
+      "p95_px": 15.45978235793951,
+      "rmse_px": 8.410783440191908
+    },
+    "bodyROI": {
+      "paired": 296,
+      "median_px": 5.181332639804337,
+      "p95_px": 16.40258785624158,
+      "rmse_px": 8.877545716123091
+    },
+    "hybrid": {
+      "paired": 296,
+      "median_px": 6.366295116171047,
+      "p95_px": 17.820039752053894,
+      "rmse_px": 9.173193392773213
+    }
+  },
+  "requested_dimensions": [
+    {
+      "requested_width": 1920,
+      "requested_height": 1080
+    }
+  ]
+}

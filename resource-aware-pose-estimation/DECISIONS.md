@@ -178,3 +178,8 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### First matched capture / ROI result (2026-12-25)
 
 [Built-in 360p comparison](experiments/2026-12-25-capture-roi-built-in.md): B/C identical inputs/results, D reduced supplied pixels by 19.64% but increased offline median total cost and reduced wrist availability, E 83 hand calls, 26 fresh hand outputs, equal availability. No reference labels and no 1080p evidence. Explicit camera selection added for next run. No SDK change.
+
+
+### External 1080p capture / ROI result (2026-12-25)
+
+[EMEET 1080p](experiments/2026-12-25-capture-roi-emeet.md): D 26.8 vs B 29.4 ms median total, 32.43% fewer input pixels; 296/296 available for all. C 35.8 ms despite smaller supplied image; potential deferred canvas/GPU processing and order effects require input-type controls. E 43 hand calls, 23 used, p95 62.28 ms. No labels, no accuracy or live FPS claim. Camera selector verified by export. No SDK change.
