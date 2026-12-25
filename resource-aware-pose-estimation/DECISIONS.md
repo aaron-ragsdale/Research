@@ -188,3 +188,8 @@ Developer reports simulated hand and models improved with better lighting. [Repe
 ### Browser input pipeline isolation (2026-12-25)
 
 [Protocol](protocols/input-pipeline.md): five matched input paths, no-model ACK, stage timings, forward/reverse order, warmup excluded and blinded visible wrist labeling. Measurements pending. Timing cannot directly identify GPU transfers. No SDK changes.
+
+
+### First input pipeline forward pilot (2026-12-25)
+
+[Results](experiments/2026-12-25-input-pipeline-forward.md): actual EMEET 640×480 despite 1080p request, all five paths same dimensions, identical available wrist coordinates. Worker canvas-to-bitmap path p50 total 55.6 ms vs 18.25 direct, p95 132.18 ms; ACK p50 0.2–0.3 ms. No direct GPU-transfer measurement or labels. Repeat reverse order on retained clip and capture verified 1080p. No SDK change.

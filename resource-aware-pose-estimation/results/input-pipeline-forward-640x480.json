@@ -1,0 +1,349 @@
+{
+  "filename": "input-pipeline-rapid-forward-2026-12-25T17-18-04.347Z.csv",
+  "sha256": "5b015bfaf217f9e479c864a90e51bf0de44bb09752737379c73d37a55b3d8923",
+  "config": [
+    {
+      "camera_label": "HD Webcam eMeet C960 (328f:006d)",
+      "image_w": 640,
+      "image_h": 480,
+      "requested_width": 1920,
+      "requested_height": 1080,
+      "pose_model": "lite",
+      "delegate": "GPU",
+      "pose_mode": "IMAGE",
+      "task": "rapid"
+    }
+  ],
+  "runs": {
+    "lowBitmap": {
+      "order": 4,
+      "frames": 148,
+      "duration_ms": 9966.0,
+      "dimensions": [
+        {
+          "transfer_w": 640,
+          "transfer_h": 480,
+          "pose_input_w": 640,
+          "pose_input_h": 480
+        }
+      ],
+      "possible": 296,
+      "available": 296,
+      "labels": 0,
+      "paired_labels": 0,
+      "p50_ms": {
+        "decode_ms": 4.5,
+        "post_sync_ms": 0.0,
+        "rpc_ms": 56.099999997764826,
+        "draw_ms": 0.0,
+        "snapshot_ms": 0.2999999970197677,
+        "resize_ms": 0.3000000044703483,
+        "pose_ms": 54.80000000447035,
+        "total_ms": 55.599999997764826,
+        "round_trip_ms": 92.0
+      },
+      "p95_ms": {
+        "decode_ms": 38.60000000149012,
+        "post_sync_ms": 0.1000000014901161,
+        "rpc_ms": 132.50999999903163,
+        "draw_ms": 0.1000000014901161,
+        "snapshot_ms": 0.7000000029802322,
+        "resize_ms": 0.7000000029802322,
+        "pose_ms": 131.88000000193736,
+        "total_ms": 132.18000000156482,
+        "round_trip_ms": 148.15
+      },
+      "ack_probe_p50_ms": 0.300000000745058,
+      "worker_total_over_33_333ms": 148,
+      "thirds_median": [
+        {
+          "pose_ms": 54.399999998509884,
+          "decode_ms": 4.200000002980232,
+          "total_ms": 54.80000000074506,
+          "round_trip_ms": 92.19999999925494
+        },
+        {
+          "pose_ms": 54.0,
+          "decode_ms": 4.050000000745058,
+          "total_ms": 54.45000000298023,
+          "round_trip_ms": 64.85000000149012
+        },
+        {
+          "pose_ms": 59.100000001490116,
+          "decode_ms": 37.04999999701977,
+          "total_ms": 59.55000000447035,
+          "round_trip_ms": 94.09999999776483
+        }
+      ],
+      "native_disagreement": {
+        "paired": 296,
+        "max_px": 0.0,
+        "rmse_px": 0.0
+      }
+    },
+    "lowCanvas": {
+      "order": 3,
+      "frames": 148,
+      "duration_ms": 9966.0,
+      "dimensions": [
+        {
+          "transfer_w": 640,
+          "transfer_h": 480,
+          "pose_input_w": 640,
+          "pose_input_h": 480
+        }
+      ],
+      "possible": 296,
+      "available": 296,
+      "labels": 0,
+      "paired_labels": 0,
+      "p50_ms": {
+        "decode_ms": 3.399999998509884,
+        "post_sync_ms": 0.0,
+        "rpc_ms": 18.700000002980232,
+        "draw_ms": 0.0,
+        "snapshot_ms": 0.0,
+        "resize_ms": 0.0,
+        "pose_ms": 18.5,
+        "total_ms": 18.5,
+        "round_trip_ms": 22.049999997019768
+      },
+      "p95_ms": {
+        "decode_ms": 3.764999999105931,
+        "post_sync_ms": 0.1000000014901161,
+        "rpc_ms": 23.089999999105935,
+        "draw_ms": 0.1000000014901161,
+        "snapshot_ms": 0.0,
+        "resize_ms": 0.1000000014901161,
+        "pose_ms": 22.825000000000003,
+        "total_ms": 22.825000000000003,
+        "round_trip_ms": 26.419999996572738
+      },
+      "ack_probe_p50_ms": 0.25,
+      "worker_total_over_33_333ms": 1,
+      "thirds_median": [
+        {
+          "pose_ms": 18.199999999254942,
+          "decode_ms": 3.4500000029802322,
+          "total_ms": 18.200000002980232,
+          "round_trip_ms": 21.75
+        },
+        {
+          "pose_ms": 18.299999997019768,
+          "decode_ms": 3.0,
+          "total_ms": 18.299999997019768,
+          "round_trip_ms": 21.69999999552965
+        },
+        {
+          "pose_ms": 19.949999999254942,
+          "decode_ms": 3.349999997764826,
+          "total_ms": 19.949999999254942,
+          "round_trip_ms": 23.300000000745058
+        }
+      ],
+      "native_disagreement": {
+        "paired": 296,
+        "max_px": 0.0,
+        "rmse_px": 0.0
+      }
+    },
+    "mainLow": {
+      "order": 5,
+      "frames": 148,
+      "duration_ms": 9966.0,
+      "dimensions": [
+        {
+          "transfer_w": 640,
+          "transfer_h": 480,
+          "pose_input_w": 640,
+          "pose_input_h": 480
+        }
+      ],
+      "possible": 296,
+      "available": 296,
+      "labels": 0,
+      "paired_labels": 0,
+      "p50_ms": {
+        "decode_ms": 3.0,
+        "post_sync_ms": 0.0,
+        "rpc_ms": 19.149999998509884,
+        "draw_ms": 0.0,
+        "snapshot_ms": 0.0,
+        "resize_ms": 0.0,
+        "pose_ms": 19.0,
+        "total_ms": 19.0,
+        "round_trip_ms": 22.300000000745058
+      },
+      "p95_ms": {
+        "decode_ms": 3.700000002980232,
+        "post_sync_ms": 0.1000000014901161,
+        "rpc_ms": 24.13000000193715,
+        "draw_ms": 0.0,
+        "snapshot_ms": 0.0,
+        "resize_ms": 0.0,
+        "pose_ms": 23.965000002086164,
+        "total_ms": 23.965000002086164,
+        "round_trip_ms": 27.10000000149012
+      },
+      "ack_probe_p50_ms": 0.3000000044703483,
+      "worker_total_over_33_333ms": 1,
+      "thirds_median": [
+        {
+          "pose_ms": 19.25,
+          "decode_ms": 3.199999999254942,
+          "total_ms": 19.300000000745058,
+          "round_trip_ms": 22.899999998509884
+        },
+        {
+          "pose_ms": 19.25000000372529,
+          "decode_ms": 2.9000000059604645,
+          "total_ms": 19.25000000372529,
+          "round_trip_ms": 22.60000000149012
+        },
+        {
+          "pose_ms": 18.350000001490116,
+          "decode_ms": 3.0,
+          "total_ms": 18.399999998509884,
+          "round_trip_ms": 22.0
+        }
+      ],
+      "native_disagreement": {
+        "paired": 296,
+        "max_px": 0.0,
+        "rmse_px": 0.0
+      }
+    },
+    "nativeBitmap": {
+      "order": 1,
+      "frames": 148,
+      "duration_ms": 9966.0,
+      "dimensions": [
+        {
+          "transfer_w": 640,
+          "transfer_h": 480,
+          "pose_input_w": 640,
+          "pose_input_h": 480
+        }
+      ],
+      "possible": 296,
+      "available": 296,
+      "labels": 0,
+      "paired_labels": 0,
+      "p50_ms": {
+        "decode_ms": 3.400000002235174,
+        "post_sync_ms": 0.0,
+        "rpc_ms": 18.5,
+        "draw_ms": 0.0,
+        "snapshot_ms": 0.0,
+        "resize_ms": 0.0,
+        "pose_ms": 18.200000002980232,
+        "total_ms": 18.25,
+        "round_trip_ms": 21.700000002980232
+      },
+      "p95_ms": {
+        "decode_ms": 3.699999995529652,
+        "post_sync_ms": 0.1000000014901161,
+        "rpc_ms": 19.965000002086164,
+        "draw_ms": 0.0,
+        "snapshot_ms": 0.0,
+        "resize_ms": 0.0,
+        "pose_ms": 19.76500000394881,
+        "total_ms": 19.800000001862646,
+        "round_trip_ms": 23.30000000447035
+      },
+      "ack_probe_p50_ms": 0.1999999992549419,
+      "worker_total_over_33_333ms": 0,
+      "thirds_median": [
+        {
+          "pose_ms": 18.399999998509884,
+          "decode_ms": 3.2999999970197678,
+          "total_ms": 18.399999998509884,
+          "round_trip_ms": 21.799999997019768
+        },
+        {
+          "pose_ms": 18.299999997019768,
+          "decode_ms": 3.399999998509884,
+          "total_ms": 18.299999997019768,
+          "round_trip_ms": 21.800000000745058
+        },
+        {
+          "pose_ms": 18.149999998509884,
+          "decode_ms": 3.5,
+          "total_ms": 18.19999999552965,
+          "round_trip_ms": 21.650000002235174
+        }
+      ],
+      "native_disagreement": {
+        "paired": 296,
+        "max_px": 0.0,
+        "rmse_px": 0.0
+      }
+    },
+    "nativeCanvas": {
+      "order": 2,
+      "frames": 148,
+      "duration_ms": 9966.0,
+      "dimensions": [
+        {
+          "transfer_w": 640,
+          "transfer_h": 480,
+          "pose_input_w": 640,
+          "pose_input_h": 480
+        }
+      ],
+      "possible": 296,
+      "available": 296,
+      "labels": 0,
+      "paired_labels": 0,
+      "p50_ms": {
+        "decode_ms": 3.600000001490116,
+        "post_sync_ms": 0.0,
+        "rpc_ms": 18.60000000149012,
+        "draw_ms": 0.0,
+        "snapshot_ms": 0.0,
+        "resize_ms": 0.0,
+        "pose_ms": 18.399999998509884,
+        "total_ms": 18.399999998509884,
+        "round_trip_ms": 21.899999998509884
+      },
+      "p95_ms": {
+        "decode_ms": 3.764999999105931,
+        "post_sync_ms": 0.1000000014901161,
+        "rpc_ms": 20.065000000968578,
+        "draw_ms": 0.1000000014901161,
+        "snapshot_ms": 0.0,
+        "resize_ms": 0.1000000014901161,
+        "pose_ms": 19.864999997988345,
+        "total_ms": 19.899999998509884,
+        "round_trip_ms": 23.565000000968578
+      },
+      "ack_probe_p50_ms": 0.25,
+      "worker_total_over_33_333ms": 0,
+      "thirds_median": [
+        {
+          "pose_ms": 18.400000002235174,
+          "decode_ms": 3.600000001490116,
+          "total_ms": 18.449999999254942,
+          "round_trip_ms": 21.899999998509884
+        },
+        {
+          "pose_ms": 18.350000001490116,
+          "decode_ms": 3.599999997764826,
+          "total_ms": 18.350000001490116,
+          "round_trip_ms": 21.899999998509884
+        },
+        {
+          "pose_ms": 18.399999998509884,
+          "decode_ms": 3.5999999940395355,
+          "total_ms": 18.400000002235174,
+          "round_trip_ms": 22.0
+        }
+      ],
+      "native_disagreement": {
+        "paired": 296,
+        "max_px": 0.0,
+        "rmse_px": 0.0
+      }
+    }
+  }
+}
