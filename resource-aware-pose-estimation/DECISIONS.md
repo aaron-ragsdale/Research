@@ -248,3 +248,8 @@ Following the shared worker/runtime/scheduling update, the developer reported th
 ### Cross-camera JSON: media time vs callback timing (2026-12-25)
 
 [Same 720p pilot, JSON follow-up](experiments/2026-12-25-camera-profile-720p-first.md): browser capability maxima external 1920×1080 and built-in 1280×720, frame-rate maxima both ~30; actual 720p30 resizeMode none. Media timestamp p95 intervals 34.067/33.733 ms vs callback wall-clock p95 47.2/48.23, maximum media gaps 34.166/33.933 vs callback 81.2/50.4. No presented-counter jumps. Source timestamps are not sensor exposure times. Same two original runs, not added repetitions. This motivates source-time-paced scheduling and independent callback-age telemetry; not yet proof of improved inference scheduling. No SDK changes.
+
+
+## 2026-12-25 Camera frame identity
+
+Prefer presentedFrames for camera callbacks. The [iPad trace](experiments/2026-12-25-ipad-camera.md) showed 300 callbacks with frozen mediaTime. ReactionTimeCV 479d063 passed metadata replay. Verify live tracking before SDK adoption.
